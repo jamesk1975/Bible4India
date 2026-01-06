@@ -5,6 +5,7 @@ import android.util.Log
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
 import com.james.telugubible.R
 import com.james.telugubible.TeluguBibleApp
@@ -17,7 +18,8 @@ import javax.inject.Inject
 @HiltViewModel
 class BibleNavigationViewModel @Inject constructor(
     application: Application,
-    private val repository: BibleRepository
+    private val repository: BibleRepository,
+    private val savedStateHandle: SavedStateHandle
 ) : AndroidViewModel(application) {
 
     private val _bibleNavItems = MutableLiveData<List<BibleNavItem>>()
@@ -26,10 +28,11 @@ class BibleNavigationViewModel @Inject constructor(
     private val TAG = "BibleNavViewModel"
 
     fun loadNavigationData() {
-        Log.d(TAG, "loadNavigationData: Starting to load navigation data.")
+        val bookIdToOpen = savedStateHandle.get<Int>("bookIdToOpen") ?: -1
+        Log.d(TAG, "loadNavigationData: Starting to load data. bookIdToOpen: $bookIdToOpen")
+
         viewModelScope.launch {
             Log.d(TAG, "loadNavigationData: Inside viewModelScope.launch")
-            // Efficiently fetch all chapter counts in one go
             val chapterInfoList = repository.getAllBookChapterInfo()
             Log.d(TAG, "loadNavigationData: Fetched ${chapterInfoList.size} items from repository.")
             val chapterInfoMap = chapterInfoList.associateBy({ it.bookId }, { it.chapterCount })
@@ -39,7 +42,8 @@ class BibleNavigationViewModel @Inject constructor(
                     bookId = bookId,
                     displayName = getBookName(bookId),
                     testamentId = "ot",
-                    chapterCount = chapterInfoMap[bookId] ?: 0 // Fast lookup
+                    chapterCount = chapterInfoMap[bookId] ?: 0,
+                    isExpanded = bookId == bookIdToOpen
                 )
             }
             val newTestamentBooks = (40..66).map { bookId ->
@@ -47,7 +51,8 @@ class BibleNavigationViewModel @Inject constructor(
                     bookId = bookId,
                     displayName = getBookName(bookId),
                     testamentId = "nt",
-                    chapterCount = chapterInfoMap[bookId] ?: 0 // Fast lookup
+                    chapterCount = chapterInfoMap[bookId] ?: 0,
+                    isExpanded = bookId == bookIdToOpen
                 )
             }
 
@@ -55,12 +60,14 @@ class BibleNavigationViewModel @Inject constructor(
                 BibleNavItem.Testament(
                     id = "ot",
                     displayName = getApplication<Application>().getString(R.string.bible_section_old_testament),
-                    books = oldTestamentBooks
+                    books = oldTestamentBooks,
+                    isExpanded = bookIdToOpen in 1..39
                 ),
                 BibleNavItem.Testament(
                     id = "nt",
                     displayName = getApplication<Application>().getString(R.string.bible_section_new_testament),
-                    books = newTestamentBooks
+                    books = newTestamentBooks,
+                    isExpanded = bookIdToOpen in 40..66
                 )
             )
             Log.d(TAG, "loadNavigationData: Posting ${items.size} testament items to LiveData.")

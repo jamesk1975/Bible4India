@@ -52,6 +52,10 @@
         <action
             android:id="@+id/action_BibleNavigationFragment_to_chapterDisplayFragment"
             app:destination="@id/chapterDisplayFragment" />
+        <argument
+            android:name="bookIdToOpen"
+            app:argType="integer"
+            android:defaultValue="-1" />
     </fragment>
 
     <fragment
@@ -68,5 +72,10 @@
         <action
             android:id="@+id/action_chapterDisplayFragment_self"
             app:destination="@id/chapterDisplayFragment" />
+        <action
+            android:id="@+id/action_chapterDisplayFragment_to_bibleNavigationFragment"
+            app:destination="@id/nav_bible"
+            app:popUpTo="@id/nav_bible"
+            app:popUpToInclusive="true" />
     </fragment>
 </navigation>

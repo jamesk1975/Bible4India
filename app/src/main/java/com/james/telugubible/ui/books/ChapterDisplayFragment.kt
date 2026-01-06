@@ -7,6 +7,7 @@ import android.view.MenuInflater
 import android.view.MenuItem
 import android.view.View
 import android.view.ViewGroup
+import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
@@ -30,6 +31,8 @@ class ChapterDisplayFragment : Fragment() {
     private var _binding: FragmentChapterDisplayBinding? = null
     private val binding get() = _binding!!
 
+    private var toolbarTitle: TextView? = null
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setHasOptionsMenu(true)
@@ -46,6 +49,15 @@ class ChapterDisplayFragment : Fragment() {
         setupRecyclerView()
         observeViewModel()
         setupAudioButtons()
+
+        // Find the toolbar title from the activity's layout
+        toolbarTitle = activity?.findViewById(R.id.toolbar_title)
+        toolbarTitle?.setOnClickListener {
+            val action = ChapterDisplayFragmentDirections.actionChapterDisplayFragmentToBibleNavigationFragment(
+                bookIdToOpen = viewModel.bookId
+            )
+            findNavController().navigate(action)
+        }
     }
 
     override fun onCreateOptionsMenu(menu: Menu, inflater: MenuInflater) {
@@ -94,7 +106,10 @@ class ChapterDisplayFragment : Fragment() {
 
         viewModel.bookName.observe(viewLifecycleOwner) { bookName ->
             val fullTitle = "$bookName ${viewModel.chapterNumber}"
-            (requireActivity() as? AppCompatActivity)?.supportActionBar?.title = fullTitle
+            // Set the text of our custom TextView
+            toolbarTitle?.text = fullTitle
+            // Hide the default title
+            (requireActivity() as? AppCompatActivity)?.supportActionBar?.title = ""
         }
 
         viewModel.playerState.observe(viewLifecycleOwner) { state ->
@@ -134,6 +149,8 @@ class ChapterDisplayFragment : Fragment() {
 
     override fun onDestroyView() {
         super.onDestroyView()
+        // Clear the custom title when the view is destroyed
+        activity?.findViewById<TextView>(R.id.toolbar_title)?.text = ""
         _binding = null
     }
 }
