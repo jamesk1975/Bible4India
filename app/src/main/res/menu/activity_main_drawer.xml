@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:showIn="navigation_view">
+
+    <group android:checkableBehavior="single">
+        <item
+            android:id="@+id/homeFragment"
+            android:icon="@drawable/ic_menu_camera"
+            android:title="@string/menu_home" />
+        <item
+            android:id="@+id/nav_bible"
+            android:icon="@drawable/ic_menu_camera"
+            android:title="@string/menu_bible" />
+        <item
+            android:id="@+id/nav_plan"
+            android:icon="@drawable/ic_menu_camera"
+            android:title="@string/menu_plan" />
+        <item
+            android:id="@+id/nav_concordance"
+            android:icon="@drawable/ic_menu_camera"
+            android:title="@string/menu_concordance" />
+        <item
+            android:id="@+id/nav_sermons"
+            android:icon="@drawable/ic_menu_camera"
+            android:title="@string/menu_sermons" />
+        <item
+            android:id="@+id/nav_songs"
+            android:icon="@drawable/ic_menu_camera"
+            android:title="@string/menu_songs" />
+        <item
+            android:id="@+id/nav_settings"
+            android:icon="@drawable/ic_menu_camera"
+            android:title="@string/menu_settings" />
+        <item
+            android:id="@+id/nav_about"
+            android:icon="@drawable/ic_menu_camera"
+            android:title="@string/menu_about" />
+    </group>
+</menu>

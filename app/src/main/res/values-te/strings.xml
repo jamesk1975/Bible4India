@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App & Navigation -->
+    <string name="app_name">తెలుగు బైబిల్</string>
+    <string name="navigation_drawer_open">నావిగేషన్ డ్రాయర్ తెరవండి</string>
+    <string name="navigation_drawer_close">నావిగేషన్ డ్రాయర్ మూసివేయండి</string>
+    <string name="nav_header_title">వాక్యపు వెలుగు</string>
+    <string name="nav_header_subtitle"></string>
+    <string name="nav_header_desc">నావిగేషన్ హెడర్</string>
+    <string name="action_settings">సెట్టింగ్‌లు</string>
+
+    <!-- Menu Items -->
+    <string name="menu_home">హోమ్</string>
+    <string name="menu_bible">బైబిల్</string>
+    <string name="menu_plan">పఠన ప్రణాళిక</string>
+    <string name="menu_concordance">అనుక్రమణిక</string>
+    <string name="menu_sermons">ప్రసంగాలు</string>
+    <string name="menu_songs">పాటలు</string>
+    <string name="menu_settings">సెట్టింగ్‌లు</string>
+    <string name="menu_about">గురించి</string>
+    <string name="menu_share">పంచుకోండి</string>
+    <string name="menu_rate">రేట్ చేయండి</string>
+    <string name="menu_feedback">అభిప్రాయం</string>
+    <string name="menu_donate">విరాళం ఇవ్వండి</string>
+    <string name="menu_help">సహాయం</string>
+    <string name="menu_privacy">గోప్యతా విధానం</string>
+    <string name="menu_terms">సేవా నిబంధనలు</string>
+    <string name="menu_contact">మమ్మల్ని సంప్రదించండి</string>
+    <string name="menu_logout">లాగ్అవుట్</string>
+    <string name="menu_login">లాగిన్</string>
+    <string name="menu_register">నమోదు చేసుకోండి</string>
+    <string name="menu_forgot_password">పాస్వర్డ్ మర్చిపోయారా</string>
+    <string name="menu_reset_password">పాస్వర్డ్ రీసెట్ చేయండి</string>
+    <string name="menu_profile">ప్రొఫైల్</string>
+    <string name="menu_edit_profile">ప్రొఫైల్ సవరించండి</string>
+    <string name="menu_change_password">పాస్వర్డ్ మార్చండి</string>
+
+    <!-- UI Messages -->
+    <string name="title_home">హోమ్</string>
+    <string name="na_placeholder">వర్తించదు</string>
+    <string name="could_not_load_votd_placeholder">రోజు వాక్యం లోడ్ కాలేదు.</string>
+    <string name="error_placeholder">లోపం</string>
+    <string name="failed_to_load_votd_placeholder">వాక్యం లోడ్ చేయడంలో విఫలమైంది. దయచేసి తర్వాత మళ్లీ ప్రయత్నించండి.</string>
+    <string name="book_name_invalid">తెలియని పుస్తకం</string>
+    <string name="book_name_loading">లోడ్ అవుతోంది...</string>
+    <string name="play_pause_audio_description">ప్లే లేదా పాజ్ చేయండి</string>
+    <string name="play_pause_audio">ప్లే/పాజ్</string>
+    <!-- Bible Section Headers -->
+    <string name="bible_section_old_testament">పాత నిబంధన (Old Testament)</string>
+    <string name="bible_section_new_testament">క్రొత్త నిబంధన (New Testament)</string>
+
+    <!-- Bible Book Names (Telugu) -->
+    <string-array name="bible_books">
+        <item>ఆదికాండము (Genesis)</item>
+        <item>నిర్గమకాండము (Exodus)</item>
+        <item>లేవీయకాండము (Leviticus)</item>
+        <item>సంఖ్యాకాండము (Numbers)</item>
+        <item>ద్వితీయోపదేశకాండము (Deuteronomy)</item>
+        <item>యెహోషువ (Joshua)</item>
+        <item>న్యాయాధిపతులు (Judges)</item>
+        <item>రూతు (Ruth)</item>
+        <item>1 సమూయేలు (1 Samuel)</item>
+        <item>2 సమూయేలు (2 Samuel)</item>
+        <item>1 రాజులు (1 Kings)</item>
+        <item>2 రాజులు (2 Kings)</item>
+        <item>1 దినవృత్తాంతములు (1 Chronicles)</item>
+        <item>2 దినవృత్తాంతములు (2 Chronicles)</item>
+        <item>ఎజ్రా (Ezra)</item>
+        <item>నెహెమ్యా (Nehemiah)</item>
+        <item>ఎస్తేరు (Esther)</item>
+        <item>యోబు (Job)</item>
+        <item>కీర్తనలు (Psalms)</item>
+        <item>సామెతలు (Proverbs)</item>
+        <item>ప్రసంగి (Ecclesiastes)</item>
+        <item>పరమగీతము (Song of Solomon)</item>
+        <item>యెషయా (Isaiah)</item>
+        <item>యిర్మీయా (Jeremiah)</item>
+        <item>విలాపవాక్యములు (Lamentations)</item>
+        <item>యెహెజ్కేలు (Ezekiel)</item>
+        <item>దానియేలు (Daniel)</item>
+        <item>హోషేయ (Hosea)</item>
+        <item>యోవేలు (Joel)</item>
+        <item>ఆమోసు (Amos)</item>
+        <item>ఓబద్యా (Obadiah)</item>
+        <item>యోనా (Jonah)</item>
+        <item>మీకా (Micah)</item>
+        <item>నహూము (Nahum)</item>
+        <item>హబక్కూకు (Habakkuk)</item>
+        <item>జెఫన్యా (Zephaniah)</item>
+        <item>హగ్గయి (Haggai)</item>
+        <item>జెకర్యా (Zechariah)</item>
+        <item>మలాకీ (Malachi)</item>
+        <item>మత్తయి సువార్త (Matthew)</item>
+        <item>మార్కు సువార్త (Mark)</item>
+        <item>లూకా సువార్త (Luke)</item>
+        <item>యోహాను సువార్త (John)</item>
+        <item>అపొస్తలుల కార్యములు (Acts)</item>
+        <item>రోమీయులకు (Romans)</item>
+        <item>1 కొరింథీయులకు (1 Corinthians)</item>
+        <item>2 కొరింథీయులకు (2 Corinthians)</item>
+        <item>గలతీయులకు (Galatians)</item>
+        <item>ఎఫెసీయులకు (Ephesians)</item>
+        <item>ఫిలిప్పీయులకు (Philippians)</item>
+        <item>కొలొస్సయులకు (Colossians)</item>
+        <item>1 థెస్సలొనీకయులకు (1 Thessalonians)</item>
+        <item>2 థెస్సలొనీకయులకు (2 Thessalonians)</item>
+        <item>1 తిమోతికి (1 Timothy)</item>
+        <item>2 తిమోతికి (2 Timothy)</item>
+        <item>తీతుకు (Titus)</item>
+        <item>ఫిలేమోనుకు (Philemon)</item>
+        <item>హెబ్రీయులకు (Hebrews)</item>
+        <item>యాకోబు (James)</item>
+        <item>1 పేతురు (1 Peter)</item>
+        <item>2 పేతురు (2 Peter)</item>
+        <item>1 యోహాను (1 John)</item>
+        <item>2 యోహాను (2 John)</item>
+        <item>3 యోహాను (3 John)</item>
+        <item>యూదా (Jude)</item>
+        <item>ప్రకటన గ్రంథము (Revelation)</item>
+    </string-array>
+</resources>

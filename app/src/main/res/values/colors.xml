@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Base Colors -->
+    <color name="purple_200">#FFBB86FC</color>
+    <color name="purple_500">#FF6200EE</color>
+    <color name="purple_700">#FF3700B3</color>
+    <color name="teal_200">#FF03DAC5</color>
+    <color name="teal_700">#FF018786</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="highlight_color">#FF000000</color>
+
+    <!-- Dark Theme Palette -->
+    <color name="dark_primary_background">#121212</color>
+    <color name="dark_card_background">#1E1E1E</color>
+    <color name="dark_primary_text">#E0E0E0</color>
+    <color name="dark_secondary_text">#B0B0B0</color>
+    <color name="dark_accent_color">#FFC107</color>
+    <color name="dark_icon_tint">#9E9E9E</color>
+
+    <!-- Light Theme Palette -->
+    <color name="light_primary">#3F51B5</color> <!-- Indigo -->
+    <color name="light_primary_background">#FFFFFF</color>
+    <color name="light_card_background">#F5F5F5</color>
+    <color name="light_primary_text">#212121</color>
+    <color name="light_secondary_text">#757575</color>
+    <color name="light_accent_color">#FFC107</color>
+    <color name="light_icon_tint">#757575</color>
+
+</resources>

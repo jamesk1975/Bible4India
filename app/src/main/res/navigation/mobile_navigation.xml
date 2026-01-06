@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/mobile_navigation"
+    app:startDestination="@id/splashFragment">
+
+    <fragment
+        android:id="@+id/splashFragment"
+        android:name="com.james.telugubible.ui.language.SplashFragment"
+        android:label="Splash"
+        tools:layout="@layout/fragment_splash">
+        <action
+            android:id="@+id/action_splashFragment_to_languageSelectionFragment"
+            app:destination="@id/languageSelectionFragment"
+            app:popUpTo="@id/splashFragment"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_splashFragment_to_homeFragment"
+            app:destination="@id/homeFragment"
+            app:popUpTo="@id/splashFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/languageSelectionFragment"
+        android:name="com.james.telugubible.ui.language.LanguageSelectionFragment"
+        android:label="Language Selection"
+        tools:layout="@layout/fragment_language_selection">
+        <action
+            android:id="@+id/action_languageSelectionFragment_to_homeFragment"
+            app:destination="@id/homeFragment"
+            app:popUpTo="@id/languageSelectionFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/homeFragment"
+        android:name="com.james.telugubible.ui.home.HomeFragment"
+        android:label="@string/title_home"
+        tools:layout="@layout/fragment_home" >
+        <action
+            android:id="@+id/action_homeFragment_to_bookListFragment"
+            app:destination="@id/nav_bible" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/nav_bible"
+        android:name="com.james.telugubible.ui.books.BibleNavigationFragment"
+        android:label="Select Book/Chapter"
+        tools:layout="@layout/fragment_bible_navigation" >
+        <action
+            android:id="@+id/action_BibleNavigationFragment_to_chapterDisplayFragment"
+            app:destination="@id/chapterDisplayFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/chapterDisplayFragment"
+        android:name="com.james.telugubible.ui.books.ChapterDisplayFragment"
+        android:label="Chapter Display"
+        tools:layout="@layout/fragment_chapter_display">
+        <argument
+            android:name="bookId"
+            app:argType="integer" />
+        <argument
+            android:name="chapterNumber"
+            app:argType="integer" />
+    </fragment>
+</navigation>

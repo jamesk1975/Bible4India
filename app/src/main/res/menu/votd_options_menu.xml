@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/action_read_chapter"
+        android:title="Read Full Chapter" />
+    <item
+        android:id="@+id/action_compare_versions"
+        android:title="Compare Versions" />
+    <item
+        android:id="@+id/action_create_image"
+        android:title="Create Image" />
+</menu>

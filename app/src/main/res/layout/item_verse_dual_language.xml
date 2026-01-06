@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingTop="8dp"
+    android:paddingBottom="8dp">
+
+    <!-- English Verse Container -->
+    <LinearLayout
+        android:id="@+id/english_verse_container"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="4dp"
+        android:background="?attr/selectableItemBackground">
+
+        <TextView
+            android:id="@+id/textViewVerseNumberEnglish"
+            android:layout_width="32dp"
+            android:layout_height="wrap_content"
+            android:gravity="end"
+            android:paddingEnd="8dp"
+            android:textStyle="bold"
+            android:textSize="18sp"
+            tools:text="100" />
+
+        <TextView
+            android:id="@+id/textViewEnglish"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:textSize="18sp"
+            tools:text="In the beginning God created the heavens and the earth." />
+    </LinearLayout>
+
+    <!-- Primary Verse Container -->
+    <LinearLayout
+        android:id="@+id/primary_verse_container"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginTop="4dp"
+        android:padding="4dp"
+        android:background="?attr/selectableItemBackground">
+
+        <TextView
+            android:id="@+id/textViewVerseNumberPrimary"
+            android:layout_width="32dp"
+            android:layout_height="wrap_content"
+            android:gravity="end"
+            android:paddingEnd="8dp"
+            android:textStyle="bold"
+            android:textSize="18sp"
+            tools:text="100" />
+
+        <TextView
+            android:id="@+id/textViewPrimary"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:textSize="18sp"
+            tools:text="ఆదియందు దేవుడు ఆకాశమును భూమిని సృజించెను." />
+    </LinearLayout>
+
+</LinearLayout>

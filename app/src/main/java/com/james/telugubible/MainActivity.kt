@@ -1,0 +1,64 @@
+package com.james.telugubible
+
+import android.content.Context
+import android.os.Bundle
+import android.view.Menu
+import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.widget.Toolbar
+import androidx.drawerlayout.widget.DrawerLayout
+import androidx.navigation.NavController
+import androidx.navigation.NavDestination
+import androidx.navigation.fragment.NavHostFragment
+import androidx.navigation.ui.AppBarConfiguration
+import androidx.navigation.ui.navigateUp
+import androidx.navigation.ui.setupActionBarWithNavController
+import androidx.navigation.ui.setupWithNavController
+import com.google.android.material.navigation.NavigationView
+import dagger.hilt.android.AndroidEntryPoint
+
+@AndroidEntryPoint
+class MainActivity : AppCompatActivity() {
+    private lateinit var mAppBarConfiguration: AppBarConfiguration
+    private lateinit var navController: NavController
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_main)
+
+        val toolbar = findViewById<Toolbar>(R.id.toolbar)
+        setSupportActionBar(toolbar)
+        val drawer = findViewById<DrawerLayout>(R.id.drawer_layout)
+        val navigationView = findViewById<NavigationView>(R.id.nav_view)
+
+        mAppBarConfiguration = AppBarConfiguration(
+            setOf(R.id.homeFragment, R.id.nav_bible, R.id.chapterDisplayFragment),
+            drawer
+        )
+
+        val navHostFragment =
+            supportFragmentManager.findFragmentById(R.id.nav_host_fragment_content_main) as NavHostFragment
+        navController = navHostFragment.navController
+
+        setupActionBarWithNavController(navController, mAppBarConfiguration)
+        navigationView.setupWithNavController(navController)
+
+        navController.addOnDestinationChangedListener {
+            _, destination, _ ->
+                val isFirstLaunch = getSharedPreferences("user_settings", Context.MODE_PRIVATE)
+                    .getBoolean("is_first_launch", true)
+                
+                if (isFirstLaunch && destination.id == R.id.homeFragment) {
+                    navController.navigate(R.id.languageSelectionFragment)
+                }
+        }
+    }
+
+    override fun onCreateOptionsMenu(menu: Menu): Boolean {
+        menuInflater.inflate(R.menu.main, menu)
+        return true
+    }
+
+    override fun onSupportNavigateUp(): Boolean {
+        return navController.navigateUp(mAppBarConfiguration) || super.onSupportNavigateUp()
+    }
+}

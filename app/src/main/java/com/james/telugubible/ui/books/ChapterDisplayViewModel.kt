@@ -1,0 +1,182 @@
+package com.james.telugubible.ui.books
+
+import android.app.Application
+import androidx.lifecycle.LiveData
+import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.james.telugubible.Language
+import com.james.telugubible.TeluguBibleApp
+import com.james.telugubible.data.ApiRepository
+import com.james.telugubible.data.BibleRepository
+import com.james.telugubible.data.Verse
+import com.james.telugubible.utils.AudioPlayerManager
+import com.james.telugubible.utils.BookAbbreviationUtil
+import com.james.telugubible.utils.Event
+import kotlinx.coroutines.async
+import kotlinx.coroutines.launch
+
+data class DisplayVerse(
+    val verseNumber: Int,
+    val englishText: String,
+    val primaryText: String
+)
+
+class ChapterDisplayViewModel(
+    private val application: Application,
+    private val localRepository: BibleRepository,
+    private val apiRepository: ApiRepository,
+    val bookId: Int,
+    val chapterNumber: Int
+) : ViewModel() {
+
+    private val _displayVerses = MutableLiveData<List<DisplayVerse>?>()
+    val displayVerses: LiveData<List<DisplayVerse>?> = _displayVerses
+
+    private val _isLoading = MutableLiveData<Boolean>()
+    val isLoading: LiveData<Boolean> = _isLoading
+
+    private val _error = MutableLiveData<String?>()
+    val error: LiveData<String?> = _error
+
+    private val _bookName = MutableLiveData<String?>()
+    val bookName: LiveData<String?> = _bookName
+
+    private val audioPlayerManager = AudioPlayerManager()
+    val playerState: LiveData<AudioPlayerManager.PlayerState> = audioPlayerManager.playerState
+
+    private val _currentlyPlayingLanguage = MutableLiveData<Language?>()
+    val currentlyPlayingLanguage: LiveData<Language?> = _currentlyPlayingLanguage
+
+    private val _navigationEvent = MutableLiveData<Event<Pair<Int, Int>>>()
+    val navigationEvent: LiveData<Event<Pair<Int, Int>>> = _navigationEvent
+
+    init {
+        loadBookName()
+        loadChapterVerses()
+    }
+
+    private fun loadBookName() {
+        viewModelScope.launch {
+            val books = TeluguBibleApp.bibleBooks
+            val fetchedBookName = if (bookId > 0 && bookId <= books.size) books[bookId - 1] else "Unknown Book"
+            _bookName.postValue(fetchedBookName)
+        }
+    }
+
+    private fun loadChapterVerses() {
+        _isLoading.value = true
+        _error.value = null
+        viewModelScope.launch {
+            try {
+                val bookAbbr = BookAbbreviationUtil.getAbbreviation(bookId)
+                val selectedLanguage = TeluguBibleApp.selectedLanguage
+
+                val primaryVerses: List<Verse>?
+                val englishVerses: List<Verse>?
+
+                if (selectedLanguage == Language.ENGLISH) {
+                    primaryVerses = apiRepository.getChapterContent(Language.ENGLISH, bookAbbr, chapterNumber)
+                    englishVerses = primaryVerses // They are the same
+                } else {
+                    val primaryDeferred = async {
+                        if (selectedLanguage == Language.TELUGU) {
+                            localRepository.getVersesForChapter(bookId, chapterNumber)
+                        } else {
+                            apiRepository.getChapterContent(selectedLanguage, bookAbbr, chapterNumber)
+                        }
+                    }
+                    val englishDeferred = async {
+                        apiRepository.getChapterContent(Language.ENGLISH, bookAbbr, chapterNumber)
+                    }
+                    primaryVerses = primaryDeferred.await()
+                    englishVerses = englishDeferred.await()
+                }
+
+                val displayList = mergeVerseLists(englishVerses, primaryVerses, selectedLanguage)
+                _displayVerses.postValue(displayList)
+
+                if (displayList.isNullOrEmpty()) {
+                    _error.postValue("No content available for this chapter.")
+                }
+
+            } catch (e: Exception) {
+                _error.postValue("Error loading chapter: ${e.message}")
+                _displayVerses.postValue(emptyList())
+            } finally {
+                _isLoading.postValue(false)
+            }
+        }
+    }
+
+    fun playAudioForLanguage(language: Language) {
+        if (currentlyPlayingLanguage.value == language && playerState.value != AudioPlayerManager.PlayerState.IDLE) {
+            togglePlayPause()
+        } else {
+            viewModelScope.launch {
+                val bookAbbr = BookAbbreviationUtil.getAbbreviation(bookId)
+                val audioUrl = apiRepository.getAudioChapterUrl(language, bookAbbr, chapterNumber)
+                if (audioUrl != null) {
+                    audioPlayerManager.play(audioUrl)
+                    _currentlyPlayingLanguage.postValue(language)
+                } else {
+                    _error.postValue("Audio not available for this chapter.")
+                }
+            }
+        }
+    }
+
+    fun goToNextChapter() {
+        viewModelScope.launch {
+            val currentChapterCount = localRepository.getChapterCount(bookId)
+            if (chapterNumber < currentChapterCount) {
+                _navigationEvent.postValue(Event(Pair(bookId, chapterNumber + 1)))
+            } else if (bookId < 66) {
+                _navigationEvent.postValue(Event(Pair(bookId + 1, 1)))
+            }
+        }
+    }
+
+    fun goToPreviousChapter() {
+        viewModelScope.launch {
+            if (chapterNumber > 1) {
+                _navigationEvent.postValue(Event(Pair(bookId, chapterNumber - 1)))
+            } else if (bookId > 1) {
+                val previousBookChapterCount = localRepository.getChapterCount(bookId - 1)
+                _navigationEvent.postValue(Event(Pair(bookId - 1, previousBookChapterCount)))
+            }
+        }
+    }
+
+    fun togglePlayPause() {
+        audioPlayerManager.togglePlayPause()
+    }
+
+    private fun mergeVerseLists(
+        english: List<Verse>?,
+        primary: List<Verse>?,
+        selectedLanguage: Language
+    ): List<DisplayVerse> {
+        if (selectedLanguage == Language.ENGLISH) {
+            return english?.map { DisplayVerse(it.verseNumber, it.text, "") } ?: emptyList()
+        }
+
+        val primaryMap = primary?.associateBy { it.verseNumber } ?: emptyMap()
+        val englishMap = english?.associateBy { it.verseNumber } ?: emptyMap()
+
+        val allVerseNumbers = (primaryMap.keys + englishMap.keys).sorted().distinct()
+
+        return allVerseNumbers.map { verseNum ->
+            DisplayVerse(
+                verseNumber = verseNum,
+                englishText = englishMap[verseNum]?.text ?: "",
+                primaryText = primaryMap[verseNum]?.text ?: ""
+            )
+        }
+    }
+
+    override fun onCleared() {
+        super.onCleared()
+        audioPlayerManager.release()
+    }
+}

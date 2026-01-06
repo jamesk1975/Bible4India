@@ -1,0 +1,12 @@
+<!-- res/layout/fragment_chapter_display.xml -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools" android:id="@+id/scrollViewChapter"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    tools:context=".ui.chapter.ChapterDisplayFragment">
+
+    <TextView android:id="@+id/textViewChapterContent" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:padding="16dp" android:textSize="18sp"
+        android:lineSpacingMultiplier="1.2"
+        tools:text="1 In the beginning God created the heavens and the earth.\n\n2 Now the earth was formless and empty..." />
+
+</ScrollView>
