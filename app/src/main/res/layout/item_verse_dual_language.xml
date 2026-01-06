@@ -24,6 +24,7 @@
             android:paddingEnd="8dp"
             android:textStyle="bold"
             android:textSize="18sp"
+            android:textColor="?attr/colorOnSurface"
             tools:text="100" />
 
         <TextView
@@ -32,6 +33,7 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:textSize="18sp"
+            android:textColor="?attr/colorOnSurface"
             tools:text="In the beginning God created the heavens and the earth." />
     </LinearLayout>
 
@@ -53,6 +55,7 @@
             android:paddingEnd="8dp"
             android:textStyle="bold"
             android:textSize="18sp"
+            android:textColor="?attr/colorOnSurface"
             tools:text="100" />
 
         <TextView
@@ -61,6 +64,7 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:textSize="18sp"
+            android:textColor="?attr/colorOnSurface"
             tools:text="ఆదియందు దేవుడు ఆకాశమును భూమిని సృజించెను." />
     </LinearLayout>
 

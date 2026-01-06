@@ -1,12 +1,13 @@
 package com.james.telugubible.ui.books
 
 import android.os.Bundle
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
 import androidx.fragment.app.Fragment
-import androidx.fragment.app.viewModels // <-- IMPORTANT: Use this import
+import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.GridLayoutManager
 import com.james.telugubible.databinding.FragmentBibleNavigationBinding
@@ -19,29 +20,42 @@ class BibleNavigationFragment : Fragment(), BibleNavAdapter.OnBibleNavItemClickL
     private var _binding: FragmentBibleNavigationBinding? = null
     private val binding get() = _binding!!
 
-    // ================== THE FIX START ==================
-    // Use the "by viewModels()" delegate. Because the fragment is an @AndroidEntryPoint,
-    // Hilt will automatically create the ViewModel and all its dependencies.
     private val viewModel: BibleNavigationViewModel by viewModels()
-    // =================== THE FIX END ===================
 
     private lateinit var navAdapter: BibleNavAdapter
     private var currentFlatList: MutableList<BibleNavItem> = mutableListOf()
     private val CHAPTER_GRID_COLUMNS = 6
-    private val TAG = "BibleNavigationFragment"
+    private val TAG = "BibleNavFragment"
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
+        Log.d(TAG, "onCreateView: View is being created.")
         _binding = FragmentBibleNavigationBinding.inflate(inflater, container, false)
-        // The manual ViewModelProvider line has been removed.
         return binding.root
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        Log.d(TAG, "onViewCreated: View has been created.")
 
+        setupRecyclerView()
+
+        Log.d(TAG, "onViewCreated: Setting up observer for bibleNavItems.")
+        viewModel.bibleNavItems.observe(viewLifecycleOwner) { structuredItems ->
+            Log.d(TAG, "bibleNavItems observer: Received ${structuredItems?.size ?: 0} items.")
+            rebuildFlatList(structuredItems)
+        }
+
+        if (viewModel.bibleNavItems.value == null) {
+            Log.d(TAG, "onViewCreated: bibleNavItems is null, calling loadNavigationData().")
+            viewModel.loadNavigationData()
+        }
+    }
+
+    private fun setupRecyclerView() {
+        Log.d(TAG, "setupRecyclerView: Initializing adapter and layout manager.")
         navAdapter = BibleNavAdapter(emptyList(), this)
         val gridLayoutManager =
             GridLayoutManager(context, CHAPTER_GRID_COLUMNS)
@@ -60,17 +74,10 @@ class BibleNavigationFragment : Fragment(), BibleNavAdapter.OnBibleNavItemClickL
             layoutManager = gridLayoutManager
             adapter = navAdapter
         }
-
-        viewModel.bibleNavItems.observe(viewLifecycleOwner) { structuredItems ->
-            rebuildFlatList(structuredItems)
-        }
-
-        if (viewModel.bibleNavItems.value == null) {
-            viewModel.loadNavigationData()
-        }
     }
 
     private fun rebuildFlatList(structuredItems: List<BibleNavItem>?) {
+        Log.d(TAG, "rebuildFlatList: Starting to rebuild flat list.")
         currentFlatList.clear()
         structuredItems?.forEach { item ->
             currentFlatList.add(item) // Add testament
@@ -95,6 +102,7 @@ class BibleNavigationFragment : Fragment(), BibleNavAdapter.OnBibleNavItemClickL
                 }
             }
         }
+        Log.d(TAG, "rebuildFlatList: Rebuilt list has ${currentFlatList.size} items. Updating adapter.")
         navAdapter.updateData(ArrayList(currentFlatList))
     }
 
@@ -102,16 +110,19 @@ class BibleNavigationFragment : Fragment(), BibleNavAdapter.OnBibleNavItemClickL
     private fun fetchVerseCount(bookId: Int, chapterNum: Int): Int = 20
 
     override fun onTestamentClick(testament: BibleNavItem.Testament, position: Int) {
+        Log.d(TAG, "onTestamentClick: Testament '${testament.displayName}' clicked.")
         testament.isExpanded = !testament.isExpanded
         rebuildFlatList(viewModel.bibleNavItems.value)
     }
 
     override fun onBookClick(book: BibleNavItem.Book, position: Int) {
+        Log.d(TAG, "onBookClick: Book '${book.displayName}' clicked.")
         book.isExpanded = !book.isExpanded
         rebuildFlatList(viewModel.bibleNavItems.value)
     }
 
     override fun onChapterClick(chapter: BibleNavItem.Chapter, position: Int) {
+        Log.d(TAG, "onChapterClick: Chapter ${chapter.chapterNumber} of book ${chapter.bookId} clicked.")
         val action = BibleNavigationFragmentDirections.actionBibleNavigationFragmentToChapterDisplayFragment(
             bookId = chapter.bookId,
             chapterNumber = chapter.chapterNumber
@@ -129,6 +140,7 @@ class BibleNavigationFragment : Fragment(), BibleNavAdapter.OnBibleNavItemClickL
 
     override fun onDestroyView() {
         super.onDestroyView()
+        Log.d(TAG, "onDestroyView: View is being destroyed.")
         _binding = null
     }
 }

@@ -23,6 +23,10 @@ class BibleRepository @Inject constructor(private val verseDao: VerseDao) {
         return verseDao.getChapterCount(bookId)
     }
 
+    suspend fun getAllBookChapterInfo(): List<BookChapterInfo> {
+        return verseDao.getAllBookChapterInfo()
+    }
+
     suspend fun getVersesForChapter(bookId: Int, chapterNumber: Int): List<Verse> {
         return verseDao.getVersesForChapter(bookId, chapterNumber)
     }

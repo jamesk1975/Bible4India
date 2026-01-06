@@ -49,4 +49,7 @@ interface VerseDao {
     @Query("SELECT COUNT(*) FROM verses WHERE book = :bookId AND chapter = :chapterNum")
     suspend fun getVerseCount(bookId: Int, chapterNum: Int): Int
 
+    @Query("SELECT book as bookId, COUNT(DISTINCT chapter) as chapterCount FROM verses GROUP BY book")
+    suspend fun getAllBookChapterInfo(): List<BookChapterInfo>
+
 }

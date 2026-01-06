@@ -65,5 +65,8 @@
         <argument
             android:name="chapterNumber"
             app:argType="integer" />
+        <action
+            android:id="@+id/action_chapterDisplayFragment_self"
+            app:destination="@id/chapterDisplayFragment" />
     </fragment>
 </navigation>

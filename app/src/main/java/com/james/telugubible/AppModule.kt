@@ -3,15 +3,15 @@ package com.james.telugubible
 import android.content.Context
 import com.james.telugubible.data.AppDatabase
 import com.james.telugubible.data.VerseDao
+import com.james.telugubible.data.network.BibleApiService
+import com.squareup.moshi.Moshi
+import com.squareup.moshi.kotlin.reflect.KotlinJsonAdapterFactory
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
 import javax.inject.Singleton
-import com.james.telugubible.data.network.BibleApiService
-import com.squareup.moshi.Moshi
-import com.squareup.moshi.kotlin.reflect.KotlinJsonAdapterFactory
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
@@ -31,6 +31,7 @@ object AppModule {
     fun provideVerseDao(appDatabase: AppDatabase): VerseDao {
         return appDatabase.verseDao()
     }
+
     // --- Networking Providers ---
     @Provides
     @Singleton

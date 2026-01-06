@@ -16,29 +16,16 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.james.telugubible.Language
 import com.james.telugubible.R
 import com.james.telugubible.TeluguBibleApp
-import com.james.telugubible.data.ApiRepository
-import com.james.telugubible.data.AppDatabase
-import com.james.telugubible.data.BibleRepository
 import com.james.telugubible.databinding.FragmentChapterDisplayBinding
 import com.james.telugubible.utils.AudioPlayerManager
 import dagger.hilt.android.AndroidEntryPoint
-import javax.inject.Inject
 
 @AndroidEntryPoint
 class ChapterDisplayFragment : Fragment() {
 
-    private val bookId: Int by lazy { requireArguments().getInt("bookId") }
-    private val chapterNumber: Int by lazy { requireArguments().getInt("chapterNumber") }
-
-    @Inject
-    lateinit var apiRepository: ApiRepository
-
-    private val viewModel: ChapterDisplayViewModel by viewModels {
-        val application = requireActivity().application
-        val verseDao = AppDatabase.getDatabase(requireContext()).verseDao()
-        val localRepository = BibleRepository(verseDao)
-        ChapterDisplayViewModelFactory(application, localRepository, apiRepository, bookId, chapterNumber)
-    }
+    // This is the correct, modern way. Hilt provides the ViewModel
+    // and the ViewModel gets its arguments from the SavedStateHandle.
+    private val viewModel: ChapterDisplayViewModel by viewModels()
 
     private var _binding: FragmentChapterDisplayBinding? = null
     private val binding get() = _binding!!
@@ -106,7 +93,7 @@ class ChapterDisplayFragment : Fragment() {
         }
 
         viewModel.bookName.observe(viewLifecycleOwner) { bookName ->
-            val fullTitle = "$bookName $chapterNumber"
+            val fullTitle = "$bookName ${viewModel.chapterNumber}"
             (requireActivity() as? AppCompatActivity)?.supportActionBar?.title = fullTitle
         }
 
@@ -120,11 +107,8 @@ class ChapterDisplayFragment : Fragment() {
 
         viewModel.navigationEvent.observe(viewLifecycleOwner) { event ->
             event.getContentIfNotHandled()?.let { (book, chapter) ->
-                val bundle = Bundle().apply {
-                    putInt("bookId", book)
-                    putInt("chapterNumber", chapter)
-                }
-                findNavController().navigate(R.id.chapterDisplayFragment, bundle)
+                val action = ChapterDisplayFragmentDirections.actionChapterDisplayFragmentSelf(book, chapter)
+                findNavController().navigate(action)
             }
         }
     }

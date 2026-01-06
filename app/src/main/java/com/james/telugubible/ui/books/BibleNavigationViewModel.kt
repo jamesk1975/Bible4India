@@ -1,6 +1,7 @@
 package com.james.telugubible.ui.books
 
 import android.app.Application
+import android.util.Log
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
@@ -22,14 +23,23 @@ class BibleNavigationViewModel @Inject constructor(
     private val _bibleNavItems = MutableLiveData<List<BibleNavItem>>()
     val bibleNavItems: LiveData<List<BibleNavItem>> = _bibleNavItems
 
+    private val TAG = "BibleNavViewModel"
+
     fun loadNavigationData() {
+        Log.d(TAG, "loadNavigationData: Starting to load navigation data.")
         viewModelScope.launch {
+            Log.d(TAG, "loadNavigationData: Inside viewModelScope.launch")
+            // Efficiently fetch all chapter counts in one go
+            val chapterInfoList = repository.getAllBookChapterInfo()
+            Log.d(TAG, "loadNavigationData: Fetched ${chapterInfoList.size} items from repository.")
+            val chapterInfoMap = chapterInfoList.associateBy({ it.bookId }, { it.chapterCount })
+
             val oldTestamentBooks = (1..39).map { bookId ->
                 BibleNavItem.Book(
                     bookId = bookId,
                     displayName = getBookName(bookId),
                     testamentId = "ot",
-                    chapterCount = repository.getChapterCount(bookId)
+                    chapterCount = chapterInfoMap[bookId] ?: 0 // Fast lookup
                 )
             }
             val newTestamentBooks = (40..66).map { bookId ->
@@ -37,7 +47,7 @@ class BibleNavigationViewModel @Inject constructor(
                     bookId = bookId,
                     displayName = getBookName(bookId),
                     testamentId = "nt",
-                    chapterCount = repository.getChapterCount(bookId)
+                    chapterCount = chapterInfoMap[bookId] ?: 0 // Fast lookup
                 )
             }
 
@@ -53,6 +63,7 @@ class BibleNavigationViewModel @Inject constructor(
                     books = newTestamentBooks
                 )
             )
+            Log.d(TAG, "loadNavigationData: Posting ${items.size} testament items to LiveData.")
             _bibleNavItems.value = items
         }
     }

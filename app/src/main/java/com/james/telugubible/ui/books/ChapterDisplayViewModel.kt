@@ -3,6 +3,7 @@ package com.james.telugubible.ui.books
 import android.app.Application
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.james.telugubible.Language
@@ -13,8 +14,10 @@ import com.james.telugubible.data.Verse
 import com.james.telugubible.utils.AudioPlayerManager
 import com.james.telugubible.utils.BookAbbreviationUtil
 import com.james.telugubible.utils.Event
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.async
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 data class DisplayVerse(
     val verseNumber: Int,
@@ -22,13 +25,16 @@ data class DisplayVerse(
     val primaryText: String
 )
 
-class ChapterDisplayViewModel(
+@HiltViewModel
+class ChapterDisplayViewModel @Inject constructor(
     private val application: Application,
     private val localRepository: BibleRepository,
     private val apiRepository: ApiRepository,
-    val bookId: Int,
-    val chapterNumber: Int
+    private val savedStateHandle: SavedStateHandle
 ) : ViewModel() {
+
+    val bookId: Int = savedStateHandle.get<Int>("bookId")!!
+    val chapterNumber: Int = savedStateHandle.get<Int>("chapterNumber")!!
 
     private val _displayVerses = MutableLiveData<List<DisplayVerse>?>()
     val displayVerses: LiveData<List<DisplayVerse>?> = _displayVerses
