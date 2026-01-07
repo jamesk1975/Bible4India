@@ -17,8 +17,12 @@ class AudioPlayerManager {
     private val _playerState = MutableLiveData<PlayerState>(PlayerState.IDLE)
     val playerState: LiveData<PlayerState> = _playerState
 
+    // New LiveData for completion event
+    private val _playbackCompleted = MutableLiveData<Event<Boolean>>()
+    val playbackCompleted: LiveData<Event<Boolean>> = _playbackCompleted
+
     fun play(url: String) {
-        release() 
+        release()
         isPaused = false
         mediaPlayer = MediaPlayer().apply {
             setAudioAttributes(
@@ -36,18 +40,19 @@ class AudioPlayerManager {
             }
 
             setOnCompletionListener {
+                _playbackCompleted.postValue(Event(true)) // Signal completion
                 release()
             }
-            
+
             setOnErrorListener { _, _, _ ->
                 release()
                 true
             }
-            
+
             prepareAsync()
         }
     }
-    
+
     fun togglePlayPause() {
         mediaPlayer?.let {
             if (it.isPlaying) {

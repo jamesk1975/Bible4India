@@ -72,7 +72,7 @@ class ChapterDisplayFragment : Fragment() {
                 true
             }
             R.id.action_next_chapter -> {
-                viewModel.goToNextChapter()
+                viewModel.goToNextChapter(autoPlay = true)
                 true
             }
             else -> super.onOptionsItemSelected(item)
@@ -121,8 +121,13 @@ class ChapterDisplayFragment : Fragment() {
         }
 
         viewModel.navigationEvent.observe(viewLifecycleOwner) { event ->
-            event.getContentIfNotHandled()?.let { (book, chapter) ->
-                val action = ChapterDisplayFragmentDirections.actionChapterDisplayFragmentSelf(book, chapter)
+            event.getContentIfNotHandled()?.let { args ->
+                val action = ChapterDisplayFragmentDirections.actionChapterDisplayFragmentSelf(
+                    bookId = args.bookId,
+                    chapterNumber = args.chapterNumber,
+                    autoPlay = args.autoPlay,
+                    languageToPlay = args.languageToPlay // Pass the String directly
+                )
                 findNavController().navigate(action)
             }
         }

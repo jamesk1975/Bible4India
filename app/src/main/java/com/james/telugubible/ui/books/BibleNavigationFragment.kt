@@ -125,7 +125,8 @@ class BibleNavigationFragment : Fragment(), BibleNavAdapter.OnBibleNavItemClickL
         Log.d(TAG, "onChapterClick: Chapter ${chapter.chapterNumber} of book ${chapter.bookId} clicked.")
         val action = BibleNavigationFragmentDirections.actionBibleNavigationFragmentToChapterDisplayFragment(
             bookId = chapter.bookId,
-            chapterNumber = chapter.chapterNumber
+            chapterNumber = chapter.chapterNumber,
+            languageToPlay = null // Pass null as we are not auto-playing from here
         )
         findNavController().navigate(action)
     }

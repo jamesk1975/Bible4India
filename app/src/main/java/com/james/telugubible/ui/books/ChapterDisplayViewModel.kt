@@ -19,11 +19,21 @@ import kotlinx.coroutines.async
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
+// The data class for a verse that is ready for display
 data class DisplayVerse(
     val verseNumber: Int,
     val englishText: String,
     val primaryText: String
 )
+
+// A data class to hold the arguments for navigating to the next chapter
+data class NextChapterNavArgs(
+    val bookId: Int,
+    val chapterNumber: Int,
+    val autoPlay: Boolean,
+    val languageToPlay: String? // Changed to String
+)
+
 
 @HiltViewModel
 class ChapterDisplayViewModel @Inject constructor(
@@ -35,6 +45,9 @@ class ChapterDisplayViewModel @Inject constructor(
 
     val bookId: Int = savedStateHandle.get<Int>("bookId")!!
     val chapterNumber: Int = savedStateHandle.get<Int>("chapterNumber")!!
+    private val autoPlay: Boolean = savedStateHandle.get<Boolean>("autoPlay") ?: false
+    // Read the language name as a String and convert it to a Language enum
+    private val languageToPlay: Language? = savedStateHandle.get<String>("languageToPlay")?.let { Language.valueOf(it) }
 
     private val _displayVerses = MutableLiveData<List<DisplayVerse>?>()
     val displayVerses: LiveData<List<DisplayVerse>?> = _displayVerses
@@ -54,12 +67,26 @@ class ChapterDisplayViewModel @Inject constructor(
     private val _currentlyPlayingLanguage = MutableLiveData<Language?>()
     val currentlyPlayingLanguage: LiveData<Language?> = _currentlyPlayingLanguage
 
-    private val _navigationEvent = MutableLiveData<Event<Pair<Int, Int>>>()
-    val navigationEvent: LiveData<Event<Pair<Int, Int>>> = _navigationEvent
+    private val _navigationEvent = MutableLiveData<Event<NextChapterNavArgs>>()
+    val navigationEvent: LiveData<Event<NextChapterNavArgs>> = _navigationEvent
 
     init {
         loadBookName()
         loadChapterVerses()
+        setupAudioCompletionListener()
+
+        if (autoPlay) {
+            // Use the parsed language enum, or default to the app's selected language
+            playAudioForLanguage(languageToPlay ?: TeluguBibleApp.selectedLanguage)
+        }
+    }
+
+    private fun setupAudioCompletionListener() {
+        audioPlayerManager.playbackCompleted.observeForever {
+            it.getContentIfNotHandled()?.let {
+                goToNextChapter(autoPlay = true)
+            }
+        }
     }
 
     private fun loadBookName() {
@@ -132,13 +159,15 @@ class ChapterDisplayViewModel @Inject constructor(
         }
     }
 
-    fun goToNextChapter() {
+    fun goToNextChapter(autoPlay: Boolean = false) {
         viewModelScope.launch {
+            // Get the *name* of the language to pass as a String
+            val languageToContinue = if (autoPlay) currentlyPlayingLanguage.value?.name else null
             val currentChapterCount = localRepository.getChapterCount(bookId)
             if (chapterNumber < currentChapterCount) {
-                _navigationEvent.postValue(Event(Pair(bookId, chapterNumber + 1)))
+                _navigationEvent.postValue(Event(NextChapterNavArgs(bookId, chapterNumber + 1, autoPlay, languageToContinue)))
             } else if (bookId < 66) {
-                _navigationEvent.postValue(Event(Pair(bookId + 1, 1)))
+                _navigationEvent.postValue(Event(NextChapterNavArgs(bookId + 1, 1, autoPlay, languageToContinue)))
             }
         }
     }
@@ -146,10 +175,10 @@ class ChapterDisplayViewModel @Inject constructor(
     fun goToPreviousChapter() {
         viewModelScope.launch {
             if (chapterNumber > 1) {
-                _navigationEvent.postValue(Event(Pair(bookId, chapterNumber - 1)))
+                _navigationEvent.postValue(Event(NextChapterNavArgs(bookId, chapterNumber - 1, false, null)))
             } else if (bookId > 1) {
                 val previousBookChapterCount = localRepository.getChapterCount(bookId - 1)
-                _navigationEvent.postValue(Event(Pair(bookId - 1, previousBookChapterCount)))
+                _navigationEvent.postValue(Event(NextChapterNavArgs(bookId - 1, previousBookChapterCount, false, null)))
             }
         }
     }

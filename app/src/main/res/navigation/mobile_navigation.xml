@@ -69,6 +69,14 @@
         <argument
             android:name="chapterNumber"
             app:argType="integer" />
+        <argument
+            android:name="autoPlay"
+            app:argType="boolean"
+            android:defaultValue="false" />
+        <argument
+            android:name="languageToPlay"
+            app:argType="string"
+            app:nullable="true" />
         <action
             android:id="@+id/action_chapterDisplayFragment_self"
             app:destination="@id/chapterDisplayFragment" />
