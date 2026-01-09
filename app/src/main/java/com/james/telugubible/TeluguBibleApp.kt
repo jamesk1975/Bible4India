@@ -6,10 +6,9 @@ import android.content.res.Configuration
 import dagger.hilt.android.HiltAndroidApp
 import java.util.Locale
 
-// Add the new audioBibleId property
 enum class Language(val bibleId: String? = null, val audioBibleId: String? = null) {
     ENGLISH("9879dbb7cfe39e4d-04", "105a06b6146d11e7-01"), // KJV = de4e12af7f28f599-01
-    TELUGU(audioBibleId = "0d7b2453e9ae4513-01"), // No text API, but has audio
+    TELUGU("5b835ce16a1703ff-01", "0d7b2453e9ae4513-01"), // Added bibleId for online search
     HINDI("1e8ab327edbce67f-01", "b35e70bce95d4261-01")   // Text and Audio IDs
 }
 

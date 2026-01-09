@@ -5,6 +5,7 @@ import android.util.Log
 import com.james.telugubible.Language
 import com.james.telugubible.TeluguBibleApp
 import com.james.telugubible.data.network.BibleApiService
+import com.james.telugubible.data.network.BibleVerse
 import com.james.telugubible.utils.BookAbbreviationUtil
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -15,6 +16,24 @@ class ApiRepository @Inject constructor(
 ) {
     private val TAG = "ApiRepository"
     private val API_KEY = "kiUB-_eiFunK4FezsVkJY"
+
+    suspend fun search(query: String, language: Language): List<BibleVerse> {
+        val bibleId = language.bibleId
+        if (bibleId == null) {
+            Log.e(TAG, "Search failed: bibleId for language ${language.name} is null.")
+            return emptyList()
+        }
+
+        Log.d(TAG, "Searching for '$query' in ${language.name} with bibleId: $bibleId")
+        return try {
+            val response = bibleApiService.search(API_KEY, bibleId, query)
+            Log.d(TAG, "Search successful, found ${response.data.verses.size} verses.")
+            response.data.verses
+        } catch (e: Exception) {
+            Log.e(TAG, "Failed to perform search for ${language.name}", e)
+            emptyList()
+        }
+    }
 
     suspend fun getVerseOfTheDay(language: Language): Verse? {
         val bibleId = language.bibleId ?: return null
@@ -75,7 +94,7 @@ class ApiRepository @Inject constructor(
 
     private fun parseChapterHtmlToVerses(htmlContent: String, chapter: Int): List<Verse> {
         val verses = mutableListOf<Verse>()
-        val verseRegex = Regex("<span[^>]*?class=\"v\"[^>]*?>(\\d+)<\\/span>\\s*(.*?)(?=<span[^>]*?class=\"v\"|$)")
+        val verseRegex = Regex("<span[^>]*?class=\"v\"[^>]*?>(\\d+)<\\/span>\\s*(.*?)(?=<span[^>]*?class=\"v\"|S=)")
         verseRegex.findAll(htmlContent).forEach { matchResult ->
             val verseNumber = matchResult.groupValues[1].toIntOrNull() ?: 0
             val verseTextHtml = matchResult.groupValues[2]

@@ -3,11 +3,13 @@ package com.james.telugubible
 import android.content.Context
 import android.os.Bundle
 import android.view.Menu
+import android.view.MenuItem
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.Toolbar
 import androidx.drawerlayout.widget.DrawerLayout
 import androidx.navigation.NavController
 import androidx.navigation.NavDestination
+import androidx.navigation.findNavController
 import androidx.navigation.fragment.NavHostFragment
 import androidx.navigation.ui.AppBarConfiguration
 import androidx.navigation.ui.navigateUp
@@ -42,20 +44,29 @@ class MainActivity : AppCompatActivity() {
         setupActionBarWithNavController(navController, mAppBarConfiguration)
         navigationView.setupWithNavController(navController)
 
-        navController.addOnDestinationChangedListener {
-            _, destination, _ ->
-                val isFirstLaunch = getSharedPreferences("user_settings", Context.MODE_PRIVATE)
-                    .getBoolean("is_first_launch", true)
-                
-                if (isFirstLaunch && destination.id == R.id.homeFragment) {
-                    navController.navigate(R.id.languageSelectionFragment)
-                }
+        navController.addOnDestinationChangedListener { _, destination, _ ->
+            val isFirstLaunch = getSharedPreferences("user_settings", Context.MODE_PRIVATE)
+                .getBoolean("is_first_launch", true)
+
+            if (isFirstLaunch && destination.id == R.id.homeFragment) {
+                navController.navigate(R.id.languageSelectionFragment)
+            }
         }
     }
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
-        menuInflater.inflate(R.menu.main, menu)
+        menuInflater.inflate(R.menu.main_menu, menu)
         return true
+    }
+
+    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        return when (item.itemId) {
+            R.id.action_search -> {
+                navController.navigate(R.id.searchFragment)
+                true
+            }
+            else -> super.onOptionsItemSelected(item)
+        }
     }
 
     override fun onSupportNavigateUp(): Boolean {

@@ -42,7 +42,16 @@
         <action
             android:id="@+id/action_homeFragment_to_bookListFragment"
             app:destination="@id/nav_bible" />
+        <action
+            android:id="@+id/action_homeFragment_to_searchFragment"
+            app:destination="@id/searchFragment" />
     </fragment>
+
+    <fragment
+        android:id="@+id/searchFragment"
+        android:name="com.james.telugubible.ui.search.SearchFragment"
+        android:label="Search"
+        tools:layout="@layout/fragment_search" />
 
     <fragment
         android:id="@+id/nav_bible"
@@ -51,7 +60,7 @@
         tools:layout="@layout/fragment_bible_navigation" >
         <action
             android:id="@+id/action_BibleNavigationFragment_to_chapterDisplayFragment"
-            app:destination="@id/chapterDisplayFragment" />
+            app:destination="@+id/chapterDisplayFragment" />
         <argument
             android:name="bookIdToOpen"
             app:argType="integer"
