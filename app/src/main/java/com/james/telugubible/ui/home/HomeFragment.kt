@@ -1,5 +1,6 @@
 package com.james.telugubible.ui.home
 
+import android.content.Intent
 import android.os.Bundle
 import android.util.Log
 import android.view.LayoutInflater
@@ -7,6 +8,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.PopupMenu
 import android.widget.Toast
+import androidx.core.os.bundleOf
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
@@ -27,6 +29,7 @@ class HomeFragment : Fragment(), VerseCallback {
 
     private var fetchVerseJob: Job? = null
     private val homeViewModel: HomeViewModel by viewModels()
+    private var currentVerse: Verse? = null // Store the current verse
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -49,7 +52,18 @@ class HomeFragment : Fragment(), VerseCallback {
         }
 
         binding.buttonShare.setOnClickListener {
-            Toast.makeText(requireContext(), "Share clicked", Toast.LENGTH_SHORT).show()
+            currentVerse?.let { verse ->
+                val bookName = TeluguBibleApp.bibleBooks[verse.bookId - 1]
+                val shareText = "${verse.text} ($bookName ${verse.chapter}:${verse.verseNumber})"
+
+                val sendIntent: Intent = Intent().apply {
+                    action = Intent.ACTION_SEND
+                    putExtra(Intent.EXTRA_TEXT, shareText)
+                    type = "text/plain"
+                }
+                val shareIntent = Intent.createChooser(sendIntent, "Share Verse")
+                startActivity(shareIntent)
+            }
         }
 
         binding.buttonMore.setOnClickListener { view ->
@@ -64,15 +78,28 @@ class HomeFragment : Fragment(), VerseCallback {
         popup.setOnMenuItemClickListener { menuItem ->
             when (menuItem.itemId) {
                 R.id.action_read_chapter -> {
-                    Toast.makeText(requireContext(), "Read Full Chapter clicked", Toast.LENGTH_SHORT).show()
+                    currentVerse?.let {
+                        val bundle = bundleOf(
+                            "bookId" to it.bookId,
+                            "chapterNumber" to it.chapter
+                        )
+                        findNavController().navigate(R.id.action_global_chapterDisplayFragment, bundle)
+                    }
                     true
                 }
                 R.id.action_compare_versions -> {
-                    Toast.makeText(requireContext(), "Compare Versions clicked", Toast.LENGTH_SHORT).show()
+                    currentVerse?.let {
+                        val bundle = bundleOf(
+                            "bookId" to it.bookId,
+                            "chapterNumber" to it.chapter,
+                            "verseNumber" to it.verseNumber
+                        )
+                        findNavController().navigate(R.id.action_global_compareVerseFragment, bundle)
+                    }
                     true
                 }
                 R.id.action_create_image -> {
-                    Toast.makeText(requireContext(), "Create Image clicked", Toast.LENGTH_SHORT).show()
+                    // Placeholder for create image functionality
                     true
                 }
                 else -> false
@@ -97,6 +124,7 @@ class HomeFragment : Fragment(), VerseCallback {
         }
         binding.progressBarVotd.visibility = View.GONE
         if (verse != null) {
+            currentVerse = verse // Store the loaded verse
             displayVerse(verse)
             binding.textViewVerseOfTheDayReference.visibility = View.VISIBLE
             binding.textViewVerseOfTheDayText.visibility = View.VISIBLE

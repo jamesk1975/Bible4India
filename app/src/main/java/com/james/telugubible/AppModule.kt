@@ -4,6 +4,7 @@ import android.content.Context
 import com.james.telugubible.data.AppDatabase
 import com.james.telugubible.data.VerseDao
 import com.james.telugubible.data.network.BibleApiService
+import com.james.telugubible.utils.AudioPlayerManager
 import com.squareup.moshi.Moshi
 import com.squareup.moshi.kotlin.reflect.KotlinJsonAdapterFactory
 import dagger.Module
@@ -30,6 +31,12 @@ object AppModule {
     @Singleton
     fun provideVerseDao(appDatabase: AppDatabase): VerseDao {
         return appDatabase.verseDao()
+    }
+
+    @Provides
+    @Singleton
+    fun provideAudioPlayerManager(): AudioPlayerManager {
+        return AudioPlayerManager()
     }
 
     // --- Networking Providers ---

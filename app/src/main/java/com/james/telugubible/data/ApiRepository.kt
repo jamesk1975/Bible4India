@@ -35,9 +35,21 @@ class ApiRepository @Inject constructor(
         }
     }
 
+    suspend fun getVerseById(language: Language, verseId: String): BibleVerse? {
+        val bibleId = language.bibleId ?: return null
+        Log.d(TAG, "Fetching verse '$verseId' for ${language.name} from API...")
+        return try {
+            val response = bibleApiService.getVerse(API_KEY, bibleId, verseId)
+            BibleVerse(response.data.id, response.data.reference, Html.fromHtml(response.data.content, Html.FROM_HTML_MODE_LEGACY).toString().trim())
+        } catch (e: Exception) {
+            Log.e(TAG, "Failed to fetch verse from API for ${language.name}", e)
+            null
+        }
+    }
+
     suspend fun getVerseOfTheDay(language: Language): Verse? {
         val bibleId = language.bibleId ?: return null
-        Log.d(TAG, "Fetching VOTD for ${language.name} from API...")
+        Log.d(TAG, "[DEBUG] Fetching VOTD for ${language.name} from API...")
         return try {
             val verseId = TeluguBibleApp.verseOfTheDayReferences.random()
             val response = bibleApiService.getVerse(API_KEY, bibleId = bibleId, verseId = verseId)
@@ -47,7 +59,12 @@ class ApiRepository @Inject constructor(
             val bookAbbr = parts[0]
             val chapter = parts[1].toIntOrNull() ?: 0
             val verseNumber = parts[2].toIntOrNull() ?: 0
+            
+            Log.d(TAG, "[DEBUG] VOTD API returned bookAbbr: $bookAbbr. App language is ${TeluguBibleApp.selectedLanguage.name}")
+            Log.d(TAG, "[DEBUG] Searching for '$bookAbbr' in bibleBooks: ${TeluguBibleApp.bibleBooks.joinToString()}")
+            
             val bookId = TeluguBibleApp.bibleBooks.indexOfFirst { it.equals(bookAbbr, ignoreCase = true) } + 1
+            Log.d(TAG, "[DEBUG] Calculated bookId: $bookId")
 
             Verse(id = 0, bookId = bookId, chapter = chapter, verseNumber = verseNumber, text = cleanText)
         } catch (e: Exception) {
@@ -78,13 +95,15 @@ class ApiRepository @Inject constructor(
         val audioBibleId = language.audioBibleId ?: return null
         val chapterId = "$bookAbbr.$chapter"
 
-        Log.d(TAG, "Fetching audio chapter URL for ${language.name} from API: $chapterId")
+        Log.d(TAG, "[DEBUG] Requesting audio URL with bibleId: $audioBibleId, chapterId: $chapterId")
+        
         return try {
             val response = bibleApiService.getAudioChapter(
                 apiKey = API_KEY,
                 bibleId = audioBibleId,
                 chapterId = chapterId
             )
+            Log.d(TAG, "[DEBUG] Audio URL received: ${response.data.resourceUrl}")
             response.data.resourceUrl
         } catch (e: Exception) {
             Log.e(TAG, "Failed to fetch audio chapter URL from API for ${language.name}", e)

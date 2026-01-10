@@ -1,5 +1,6 @@
 package com.james.telugubible.ui.books
 
+import android.graphics.Color
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -7,7 +8,13 @@ import androidx.recyclerview.widget.RecyclerView
 import com.james.telugubible.R
 import com.james.telugubible.databinding.ItemVerseDualLanguageBinding
 
-class VerseAdapter(private val verses: List<DisplayVerse>) : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
+class VerseAdapter(
+    private val verses: List<DisplayVerse>,
+    private val onVerseClickListener: (DisplayVerse, String) -> Unit
+) : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
+
+    private var selectedPosition = -1
+    private var selectedViewId = -1
 
     companion object {
         private const val VIEW_TYPE_VERSE = 0
@@ -35,7 +42,34 @@ class VerseAdapter(private val verses: List<DisplayVerse>) : RecyclerView.Adapte
 
     override fun getItemCount() = verses.size + 1
 
-    class VerseViewHolder(private val binding: ItemVerseDualLanguageBinding) : RecyclerView.ViewHolder(binding.root) {
+    fun clearSelection() {
+        val previouslySelected = selectedPosition
+        selectedPosition = -1
+        selectedViewId = -1
+        if (previouslySelected != -1) {
+            notifyItemChanged(previouslySelected)
+        }
+    }
+
+    inner class VerseViewHolder(private val binding: ItemVerseDualLanguageBinding) : RecyclerView.ViewHolder(binding.root) {
+        init {
+            binding.textViewEnglish.setOnClickListener { handleVerseClick(it, verses[adapterPosition].englishText) }
+            binding.textViewPrimary.setOnClickListener { handleVerseClick(it, verses[adapterPosition].primaryText) }
+        }
+
+        private fun handleVerseClick(view: View, verseText: String) {
+            val previousSelectedPosition = selectedPosition
+            selectedPosition = adapterPosition
+            selectedViewId = view.id
+
+            if (previousSelectedPosition != -1) {
+                notifyItemChanged(previousSelectedPosition)
+            }
+            notifyItemChanged(selectedPosition)
+
+            onVerseClickListener(verses[adapterPosition], verseText)
+        }
+
         fun bind(verse: DisplayVerse) {
             binding.textViewVerseNumberEnglish.text = verse.verseNumber.toString()
             binding.textViewEnglish.text = verse.englishText
@@ -47,6 +81,11 @@ class VerseAdapter(private val verses: List<DisplayVerse>) : RecyclerView.Adapte
             } else {
                 binding.primaryVerseContainer.visibility = View.GONE
             }
+
+            // Highlight the selected verse part
+            val highlightColor = Color.LTGRAY // Changed to a grey shade
+            binding.textViewEnglish.setBackgroundColor(if (selectedPosition == adapterPosition && selectedViewId == binding.textViewEnglish.id) highlightColor else Color.TRANSPARENT)
+            binding.textViewPrimary.setBackgroundColor(if (selectedPosition == adapterPosition && selectedViewId == binding.textViewPrimary.id) highlightColor else Color.TRANSPARENT)
         }
     }
 

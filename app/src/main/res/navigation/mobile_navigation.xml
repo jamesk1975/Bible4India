@@ -5,6 +5,19 @@
     android:id="@+id/mobile_navigation"
     app:startDestination="@id/splashFragment">
 
+    <action
+        android:id="@+id/action_global_compareVerseFragment"
+        app:destination="@id/compareVerseFragment" />
+
+    <action
+        android:id="@+id/action_global_chapterDisplayFragment"
+        app:destination="@id/chapterDisplayFragment">
+        <argument
+            android:name="autoPlay"
+            app:argType="boolean"
+            android:defaultValue="false" />
+    </action>
+
     <fragment
         android:id="@+id/splashFragment"
         android:name="com.james.telugubible.ui.language.SplashFragment"
@@ -95,4 +108,21 @@
             app:popUpTo="@id/nav_bible"
             app:popUpToInclusive="true" />
     </fragment>
+
+    <fragment
+        android:id="@+id/compareVerseFragment"
+        android:name="com.james.telugubible.ui.compare.CompareVerseFragment"
+        android:label="Compare Verse"
+        tools:layout="@layout/fragment_compare_verse">
+        <argument
+            android:name="bookId"
+            app:argType="integer" />
+        <argument
+            android:name="chapterNumber"
+            app:argType="integer" />
+        <argument
+            android:name="verseNumber"
+            app:argType="integer" />
+    </fragment>
+
 </navigation>

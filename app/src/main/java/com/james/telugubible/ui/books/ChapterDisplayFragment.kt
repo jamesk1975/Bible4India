@@ -18,20 +18,19 @@ import com.james.telugubible.Language
 import com.james.telugubible.R
 import com.james.telugubible.TeluguBibleApp
 import com.james.telugubible.databinding.FragmentChapterDisplayBinding
+import com.james.telugubible.ui.verseoptions.VerseOptionsBottomSheetFragment
 import com.james.telugubible.utils.AudioPlayerManager
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
 class ChapterDisplayFragment : Fragment() {
 
-    // This is the correct, modern way. Hilt provides the ViewModel
-    // and the ViewModel gets its arguments from the SavedStateHandle.
     private val viewModel: ChapterDisplayViewModel by viewModels()
-
     private var _binding: FragmentChapterDisplayBinding? = null
     private val binding get() = _binding!!
 
     private var toolbarTitle: TextView? = null
+    private var verseAdapter: VerseAdapter? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -50,7 +49,6 @@ class ChapterDisplayFragment : Fragment() {
         observeViewModel()
         setupAudioButtons()
 
-        // Find the toolbar title from the activity's layout
         toolbarTitle = activity?.findViewById(R.id.toolbar_title)
         toolbarTitle?.setOnClickListener {
             val action = ChapterDisplayFragmentDirections.actionChapterDisplayFragmentToBibleNavigationFragment(
@@ -83,19 +81,33 @@ class ChapterDisplayFragment : Fragment() {
         binding.recyclerViewChapter.layoutManager = LinearLayoutManager(context)
     }
 
+    private fun handleVerseClick(verse: DisplayVerse, verseText: String) {
+        val verseReference = "${viewModel.bookName.value} ${viewModel.chapterNumber}:${verse.verseNumber}"
+        val bottomSheet = VerseOptionsBottomSheetFragment.newInstance(
+            verseText,
+            verseReference,
+            viewModel.bookId,
+            viewModel.chapterNumber,
+            verse.verseNumber
+        )
+
+        bottomSheet.onDismissListener = {
+            verseAdapter?.clearSelection()
+        }
+
+        bottomSheet.show(childFragmentManager, VerseOptionsBottomSheetFragment.TAG)
+    }
+
     private fun setupAudioButtons() {
-        binding.buttonPlayEnglishAudio.setOnClickListener {
-            viewModel.playAudioForLanguage(Language.ENGLISH)
-        }
-        binding.buttonPlayPrimaryAudio.setOnClickListener {
-            viewModel.playAudioForLanguage(TeluguBibleApp.selectedLanguage)
-        }
+        binding.buttonPlayEnglishAudio.setOnClickListener { viewModel.playAudioForLanguage(Language.ENGLISH) }
+        binding.buttonPlayPrimaryAudio.setOnClickListener { viewModel.playAudioForLanguage(TeluguBibleApp.selectedLanguage) }
     }
 
     private fun observeViewModel() {
         viewModel.displayVerses.observe(viewLifecycleOwner) { verses ->
             if (verses != null) {
-                binding.recyclerViewChapter.adapter = VerseAdapter(verses)
+                verseAdapter = VerseAdapter(verses, this::handleVerseClick)
+                binding.recyclerViewChapter.adapter = verseAdapter
             }
         }
 
@@ -106,9 +118,7 @@ class ChapterDisplayFragment : Fragment() {
 
         viewModel.bookName.observe(viewLifecycleOwner) { bookName ->
             val fullTitle = "$bookName ${viewModel.chapterNumber}"
-            // Set the text of our custom TextView
             toolbarTitle?.text = fullTitle
-            // Hide the default title
             (requireActivity() as? AppCompatActivity)?.supportActionBar?.title = ""
         }
 
@@ -126,7 +136,7 @@ class ChapterDisplayFragment : Fragment() {
                     bookId = args.bookId,
                     chapterNumber = args.chapterNumber,
                     autoPlay = args.autoPlay,
-                    languageToPlay = args.languageToPlay // Pass the String directly
+                    languageToPlay = args.languageToPlay
                 )
                 findNavController().navigate(action)
             }
@@ -154,7 +164,6 @@ class ChapterDisplayFragment : Fragment() {
 
     override fun onDestroyView() {
         super.onDestroyView()
-        // Clear the custom title when the view is destroyed
         activity?.findViewById<TextView>(R.id.toolbar_title)?.text = ""
         _binding = null
     }

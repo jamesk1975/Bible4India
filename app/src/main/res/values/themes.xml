@@ -37,7 +37,7 @@
     </style>
 
     <style name="AppModalStyle" parent="Widget.Design.BottomSheet.Modal">
-        <item name="android:background">@android:color/transparent</item>
+        <!-- The background is handled by the default bottom sheet style -->
     </style>
 
 </resources>
