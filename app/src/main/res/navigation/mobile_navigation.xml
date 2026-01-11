@@ -11,12 +11,7 @@
 
     <action
         android:id="@+id/action_global_chapterDisplayFragment"
-        app:destination="@id/chapterDisplayFragment">
-        <argument
-            android:name="autoPlay"
-            app:argType="boolean"
-            android:defaultValue="false" />
-    </action>
+        app:destination="@id/chapterDisplayFragment" />
 
     <fragment
         android:id="@+id/splashFragment"
@@ -124,5 +119,11 @@
             android:name="verseNumber"
             app:argType="integer" />
     </fragment>
+
+    <fragment
+        android:id="@+id/nav_settings"
+        android:name="com.james.telugubible.ui.settings.SettingsFragment"
+        android:label="@string/menu_settings"
+        tools:layout="@layout/fragment_settings" />
 
 </navigation>

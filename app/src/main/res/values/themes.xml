@@ -18,6 +18,10 @@
         <item name="android:textColorPrimary">@color/light_primary_text</item>
         <item name="android:textColorSecondary">@color/light_secondary_text</item>
         <item name="iconTint">@color/light_icon_tint</item>
+        
+        <!-- Custom Attributes -->
+        <item name="navHeaderBackground">@color/light_primary</item>
+
     </style>
 
     <style name="Theme.Telugubible" parent="Base.Theme.Telugubible" />

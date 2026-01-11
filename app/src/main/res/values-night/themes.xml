@@ -1,11 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Base application theme for dark theme. -->
-    <style name="Theme.TeluguBible" parent="Theme.MaterialComponents.DayNight.DarkActionBar">
-        <!-- Customize your dark theme here. -->
-        <item name="colorPrimary">@color/dark_accent_color</item>
-        <item name="colorOnPrimary">@color/black</item>
+    <style name="Theme.TeluguBible" parent="Base.Theme.Telugubible"/>
+
+    <style name="Base.Theme.Telugubible" parent="Theme.MaterialComponents.DayNight.DarkActionBar">
+        <!-- Primary brand color. -->
+        <item name="colorPrimary">@color/dark_card_background</item>
+        <item name="colorPrimaryVariant">@color/dark_card_background</item>
+        <item name="colorOnPrimary">@color/dark_primary_text</item>
+        <!-- Secondary brand color (the accent). -->
+        <item name="colorSecondary">@color/dark_accent_color</item>
+        <item name="colorSecondaryVariant">@color/dark_accent_color</item>
+        <item name="colorOnSecondary">@color/black</item>
+        <!-- Status bar color. -->
+        <item name="android:statusBarColor">?attr/colorPrimaryVariant</item>
+        <!-- Customize your theme here. -->
         <item name="android:windowBackground">@color/dark_primary_background</item>
+        <item name="colorSurface">@color/dark_card_background</item>
+        <item name="colorOnSurface">@color/dark_primary_text</item>
+        <item name="android:textColorPrimary">@color/dark_primary_text</item>
+        <item name="android:textColorSecondary">@color/dark_secondary_text</item>
+        <item name="iconTint">@color/dark_icon_tint</item>
+        
+        <!-- Custom Attributes -->
+        <item name="navHeaderBackground">@color/dark_card_background</item>
+
     </style>
 
     <!-- Custom Bottom Sheet Theme -->
