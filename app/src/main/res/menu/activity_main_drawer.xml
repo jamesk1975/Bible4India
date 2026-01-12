@@ -13,6 +13,10 @@
             android:icon="@drawable/ic_menu_camera"
             android:title="@string/menu_bible" />
         <item
+            android:id="@+id/nav_devotion"
+            android:icon="@drawable/ic_menu_camera"
+            android:title="@string/menu_devotion" />
+        <item
             android:id="@+id/nav_plan"
             android:icon="@drawable/ic_menu_camera"
             android:title="@string/menu_plan" />

@@ -108,6 +108,12 @@ class ChapterDisplayFragment : Fragment() {
             if (verses != null) {
                 verseAdapter = VerseAdapter(verses, this::handleVerseClick)
                 binding.recyclerViewChapter.adapter = verseAdapter
+
+                // Scroll to the specified verse if the argument is present
+                val verseToScrollTo = arguments?.getInt("verseToScrollTo", -1) ?: -1
+                if (verseToScrollTo > 0) {
+                    binding.recyclerViewChapter.scrollToPosition(verseToScrollTo - 1) 
+                }
             }
         }
 

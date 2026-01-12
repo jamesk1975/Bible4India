@@ -53,6 +53,9 @@
         <action
             android:id="@+id/action_homeFragment_to_searchFragment"
             app:destination="@id/searchFragment" />
+        <action
+            android:id="@+id/action_homeFragment_to_devotionFragment"
+            app:destination="@id/nav_devotion" />
     </fragment>
 
     <fragment
@@ -94,6 +97,10 @@
             android:name="languageToPlay"
             app:argType="string"
             app:nullable="true" />
+        <argument
+            android:name="verseToScrollTo"
+            app:argType="integer"
+            android:defaultValue="-1" />
         <action
             android:id="@+id/action_chapterDisplayFragment_self"
             app:destination="@id/chapterDisplayFragment" />
@@ -125,5 +132,11 @@
         android:name="com.james.telugubible.ui.settings.SettingsFragment"
         android:label="@string/menu_settings"
         tools:layout="@layout/fragment_settings" />
+
+    <fragment
+        android:id="@+id/nav_devotion"
+        android:name="com.james.telugubible.ui.devotion.DevotionFragment"
+        android:label="Spurgeon's Morning and Evening"
+        tools:layout="@layout/fragment_devotion" />
 
 </navigation>

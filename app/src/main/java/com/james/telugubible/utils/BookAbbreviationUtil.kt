@@ -33,6 +33,11 @@ object BookAbbreviationUtil {
         }
     }
 
+    fun getBookIdFromAbbreviation(abbr: String): Int {
+        val index = bookAbbreviations.indexOfFirst { it.equals(abbr, ignoreCase = true) }
+        return if (index != -1) index + 1 else 0
+    }
+
     fun convertReferenceToApiId(reference: String): String? {
         val parts = reference.split(" ")
         if (parts.size < 2) return null

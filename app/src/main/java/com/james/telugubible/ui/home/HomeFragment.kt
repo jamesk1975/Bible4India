@@ -7,7 +7,6 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.PopupMenu
-import android.widget.Toast
 import androidx.core.os.bundleOf
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
@@ -49,6 +48,10 @@ class HomeFragment : Fragment(), VerseCallback {
     private fun setupClickListeners() {
         binding.buttonBrowse.setOnClickListener {
             findNavController().navigate(R.id.action_homeFragment_to_bookListFragment)
+        }
+
+        binding.cardDevotional.setOnClickListener {
+            findNavController().navigate(R.id.action_homeFragment_to_devotionFragment)
         }
 
         binding.buttonShare.setOnClickListener {
