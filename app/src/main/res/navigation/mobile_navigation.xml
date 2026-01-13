@@ -101,6 +101,10 @@
             android:name="verseToScrollTo"
             app:argType="integer"
             android:defaultValue="-1" />
+        <argument
+            android:name="fromReadingPlan"
+            app:argType="boolean"
+            android:defaultValue="false" />
         <action
             android:id="@+id/action_chapterDisplayFragment_self"
             app:destination="@id/chapterDisplayFragment" />
@@ -108,6 +112,11 @@
             android:id="@+id/action_chapterDisplayFragment_to_bibleNavigationFragment"
             app:destination="@id/nav_bible"
             app:popUpTo="@id/nav_bible"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_chapterDisplayFragment_to_readingPlanFragment"
+            app:destination="@id/nav_reading_plan"
+            app:popUpTo="@id/nav_reading_plan"
             app:popUpToInclusive="true" />
     </fragment>
 
@@ -137,6 +146,24 @@
         android:id="@+id/nav_devotion"
         android:name="com.james.telugubible.ui.devotion.DevotionFragment"
         android:label="Spurgeon's Morning and Evening"
-        tools:layout="@layout/fragment_devotion" />
+        tools:layout="@layout/fragment_devotion" >
+        <action
+            android:id="@+id/action_devotionFragment_to_chapterDisplayFragment"
+            app:destination="@id/chapterDisplayFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/nav_reading_plan"
+        android:name="com.james.telugubible.ui.readingplan.ReadingPlanFragment"
+        android:label="@string/menu_reading_plan"
+        tools:layout="@layout/fragment_reading_plan" >
+        <action
+            android:id="@+id/action_reading_plan_fragment_to_chapterDisplayFragment"
+            app:destination="@id/chapterDisplayFragment" >
+            <argument
+                android:name="fromReadingPlan"
+                android:defaultValue="true" />
+        </action>
+    </fragment>
 
 </navigation>

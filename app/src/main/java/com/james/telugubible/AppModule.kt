@@ -3,6 +3,7 @@ package com.james.telugubible
 import android.content.Context
 import com.james.telugubible.data.AppDatabase
 import com.james.telugubible.data.VerseDao
+import com.james.telugubible.data.local.ReadingPlanRepository
 import com.james.telugubible.data.network.BibleApiService
 import com.james.telugubible.utils.AudioPlayerManager
 import com.squareup.moshi.Moshi
@@ -12,7 +13,6 @@ import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
-import javax.inject.Named
 import javax.inject.Singleton
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
@@ -40,6 +40,12 @@ object AppModule {
         return AudioPlayerManager()
     }
 
+    @Provides
+    @Singleton
+    fun provideReadingPlanRepository(@ApplicationContext context: Context, moshi: Moshi): ReadingPlanRepository {
+        return ReadingPlanRepository(context, moshi)
+    }
+
     // --- Networking Providers ---
     @Provides
     @Singleton
@@ -56,17 +62,12 @@ object AppModule {
 
     @Provides
     @Singleton
-    fun provideRetrofit(moshi: Moshi, client: OkHttpClient): Retrofit {
-        return Retrofit.Builder()
-            .baseUrl("https://rest.api.bible/")
+    fun provideBibleApiService(moshi: Moshi, client: OkHttpClient): BibleApiService {
+        val retrofit = Retrofit.Builder()
+            .baseUrl("https://rest.api.bible/") // Base URL can be for any of the APIs
             .client(client)
             .addConverterFactory(MoshiConverterFactory.create(moshi))
             .build()
-    }
-
-    @Provides
-    @Singleton
-    fun provideBibleApiService(retrofit: Retrofit): BibleApiService {
         return retrofit.create(BibleApiService::class.java)
     }
 }

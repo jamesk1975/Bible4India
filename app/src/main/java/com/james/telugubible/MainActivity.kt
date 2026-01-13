@@ -43,7 +43,9 @@ class MainActivity : AppCompatActivity() {
         val navigationView = findViewById<NavigationView>(R.id.nav_view)
 
         mAppBarConfiguration = AppBarConfiguration(
-            setOf(R.id.homeFragment, R.id.nav_bible, R.id.nav_devotion, R.id.chapterDisplayFragment, R.id.nav_settings),
+            setOf(
+                R.id.homeFragment, R.id.nav_bible, R.id.nav_devotion, R.id.nav_settings, R.id.nav_reading_plan
+            ),
             drawer
         )
 

@@ -13,6 +13,7 @@ import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
+import androidx.navigation.fragment.navArgs
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.james.telugubible.Language
 import com.james.telugubible.R
@@ -26,6 +27,7 @@ import dagger.hilt.android.AndroidEntryPoint
 class ChapterDisplayFragment : Fragment() {
 
     private val viewModel: ChapterDisplayViewModel by viewModels()
+    private val args: ChapterDisplayFragmentArgs by navArgs()
     private var _binding: FragmentChapterDisplayBinding? = null
     private val binding get() = _binding!!
 
@@ -48,6 +50,14 @@ class ChapterDisplayFragment : Fragment() {
         setupRecyclerView()
         observeViewModel()
         setupAudioButtons()
+
+        if (args.fromReadingPlan) {
+            binding.buttonBackToPlan.isVisible = true
+            binding.buttonBackToPlan.setOnClickListener {
+                val action = ChapterDisplayFragmentDirections.actionChapterDisplayFragmentToReadingPlanFragment()
+                findNavController().navigate(action)
+            }
+        }
 
         toolbarTitle = activity?.findViewById(R.id.toolbar_title)
         toolbarTitle?.setOnClickListener {

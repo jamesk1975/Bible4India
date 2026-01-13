@@ -17,9 +17,9 @@
             android:icon="@drawable/ic_menu_camera"
             android:title="@string/menu_devotion" />
         <item
-            android:id="@+id/nav_plan"
+            android:id="@+id/nav_reading_plan"
             android:icon="@drawable/ic_menu_camera"
-            android:title="@string/menu_plan" />
+            android:title="@string/menu_reading_plan" />
         <item
             android:id="@+id/nav_concordance"
             android:icon="@drawable/ic_menu_camera"

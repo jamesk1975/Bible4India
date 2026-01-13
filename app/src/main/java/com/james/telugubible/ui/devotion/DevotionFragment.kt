@@ -10,7 +10,6 @@ import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import androidx.core.os.bundleOf
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
@@ -96,12 +95,13 @@ class DevotionFragment : Fragment() {
                     override fun onClick(widget: View) {
                         val (bookId, chapter, verse) = parseReference(reference)
                         if (bookId != null && chapter != null && verse != null) {
-                            val bundle = bundleOf(
-                                "bookId" to bookId,
-                                "chapterNumber" to chapter,
-                                "verseToScrollTo" to verse // Pass the verse number
+                            val action = DevotionFragmentDirections.actionDevotionFragmentToChapterDisplayFragment(
+                                bookId = bookId,
+                                chapterNumber = chapter,
+                                verseToScrollTo = verse,
+                                languageToPlay = null
                             )
-                            findNavController().navigate(R.id.action_global_chapterDisplayFragment, bundle)
+                            findNavController().navigate(action)
                         }
                     }
                 }
