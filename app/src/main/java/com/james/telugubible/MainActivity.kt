@@ -44,7 +44,7 @@ class MainActivity : AppCompatActivity() {
 
         mAppBarConfiguration = AppBarConfiguration(
             setOf(
-                R.id.homeFragment, R.id.nav_bible, R.id.nav_devotion, R.id.nav_settings, R.id.nav_reading_plan
+                R.id.homeFragment, R.id.nav_bible, R.id.nav_devotion, R.id.nav_settings, R.id.nav_reading_plan, R.id.chapterDisplayFragment
             ),
             drawer
         )

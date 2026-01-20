@@ -80,7 +80,7 @@ class ChapterDisplayFragment : Fragment() {
                 true
             }
             R.id.action_next_chapter -> {
-                viewModel.goToNextChapter(autoPlay = true)
+                viewModel.goToNextChapter()
                 true
             }
             else -> super.onOptionsItemSelected(item)

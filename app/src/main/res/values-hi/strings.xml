@@ -1,12 +1,47 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Bible Section Headers -->
+    <string name="app_name">तेलुगु बाइबिल</string>
+    <string name="navigation_drawer_open">नेविगेशन ड्रॉवर खोलें</string>
+    <string name="navigation_drawer_close">नेविगेशन ड्रॉवर बंद करें</string>
+    <string name="nav_header_title">वचन का प्रकाश</string>
+    <string name="nav_header_desc">नेविगेशन हेडर</string>
+    <string name="action_settings">सेटिंग्स</string>
+    <string name="menu_home">होम</string>
+    <string name="menu_bible">बाइबिल</string>
+    <string name="menu_plan">पढ़ने की योजना</string>
+    <string name="menu_concordance">अनुक्रमणिका</string>
+    <string name="menu_sermons">उपदेश</string>
+    <string name="menu_songs">गीत</string>
+    <string name="menu_settings">सेटिंग्स</string>
+    <string name="menu_about">हमारे बारे में</string>
+    <string name="menu_share">शेयर करें</string>
+    <string name="menu_rate">हमें रेट करें</string>
+    <string name="menu_feedback">प्रतिक्रिया</string>
+    <string name="menu_donate">दान करें</string>
+    <string name="menu_help">मदद</string>
+    <string name="menu_privacy">गोपनीयता नीति</string>
+    <string name="menu_terms">सेवा की शर्तें</string>
+    <string name="menu_contact">हमसे संपर्क करें</string>
+    <string name="menu_logout">लॉगआउट</string>
+    <string name="menu_login">लॉगिन</string>
+    <string name="menu_register">रजिस्टर करें</string>
+    <string name="menu_forgot_password">पासवर्ड भूल गए</string>
+    <string name="menu_reset_password">पासवर्ड रीसेट</string>
+    <string name="menu_profile">प्रोफ़ाइल</string>
+    <string name="menu_edit_profile">प्रोफ़ाइल संपादित करें</string>
+    <string name="menu_change_password">पासवर्ड बदलें</string>
+    <string name="title_home">होम</string>
+    <string name="na_placeholder">लागू नहीं</string>
+    <string name="could_not_load_votd_placeholder">दिन का वचन लोड नहीं हो सका।</string>
+    <string name="error_placeholder">त्रुटि</string>
+    <string name="failed_to_load_votd_placeholder">वचन लोड करने में विफल। कृपया बाद में पुन: प्रयास करें।</string>
+    <string name="book_name_invalid">अज्ञात पुस्तक</string>
+    <string name="book_name_loading">लोड हो रहा है...</string>
+    <string name="play_pause_audio_description">ऑडियो चलाएं या रोकें</string>
+    <string name="play_pause_audio">चलाएं/रोकें</string>
     <string name="bible_section_old_testament">पुराना नियम (Old Testament)</string>
     <string name="bible_section_new_testament">नया नियम (New Testament)</string>
-
-    <!-- Bible Book Names (Hindi) -->
     <string-array name="bible_books">
-        <!-- Old Testament -->
         <item>उत्पत्ति (Genesis)</item>
         <item>निर्गमन (Exodus)</item>
         <item>लेवीय (Leviticus)</item>
@@ -14,7 +49,7 @@
         <item>व्यवस्थाविवरण (Deuteronomy)</item>
         <item>यहोशू (Joshua)</item>
         <item>न्यायियों (Judges)</item>
-        <item>रूत (Ruth)</item>
+        <item>रूथ (Ruth)</item>
         <item>1 शमूएल (1 Samuel)</item>
         <item>2 शमूएल (2 Samuel)</item>
         <item>1 राजा (1 Kings)</item>
@@ -22,7 +57,7 @@
         <item>1 इतिहास (1 Chronicles)</item>
         <item>2 इतिहास (2 Chronicles)</item>
         <item>एज्रा (Ezra)</item>
-        <item>नहेम्याह (Nehemiah)</item>
+        <item>नहेमायाह (Nehemiah)</item>
         <item>एस्तेर (Esther)</item>
         <item>अय्यूब (Job)</item>
         <item>भजन संहिता (Psalms)</item>
@@ -46,7 +81,6 @@
         <item>हाग्गै (Haggai)</item>
         <item>जकर्याह (Zechariah)</item>
         <item>मलाकी (Malachi)</item>
-        <!-- New Testament -->
         <item>मत्ती (Matthew)</item>
         <item>मरकुस (Mark)</item>
         <item>लूका (Luke)</item>
@@ -71,7 +105,7 @@
         <item>2 पतरस (2 Peter)</item>
         <item>1 यूहन्ना (1 John)</item>
         <item>2 यूहन्ना (2 John)</item>
-        <item>3 यूहन्ना (3 John)</item>
+        <item>3 यूحन्ना (3 John)</item>
         <item>यहूदा (Jude)</item>
         <item>प्रकाशितवाक्य (Revelation)</item>
     </string-array>

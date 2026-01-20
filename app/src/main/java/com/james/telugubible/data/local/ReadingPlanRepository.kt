@@ -30,7 +30,6 @@ class ReadingPlanRepository @Inject constructor(
     }
 
     fun getReadingsForDay(dayOfYear: Int): List<ReadingPortion> {
-        // The json is 0-indexed, so we subtract 1
         val readings = readingPlan?.dailyReadings?.getOrNull(dayOfYear - 1)
         return readings?.map { ReadingPortion(it) } ?: emptyList()
     }

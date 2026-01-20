@@ -157,6 +157,10 @@
         android:name="com.james.telugubible.ui.readingplan.ReadingPlanFragment"
         android:label="@string/menu_reading_plan"
         tools:layout="@layout/fragment_reading_plan" >
+        <argument
+            android:name="day"
+            app:argType="integer"
+            android:defaultValue="-1" />
         <action
             android:id="@+id/action_reading_plan_fragment_to_chapterDisplayFragment"
             app:destination="@id/chapterDisplayFragment" >
@@ -164,6 +168,19 @@
                 android:name="fromReadingPlan"
                 android:defaultValue="true" />
         </action>
+        <action
+            android:id="@+id/action_reading_plan_fragment_to_reading_plan_progress_fragment"
+            app:destination="@id/reading_plan_progress_fragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/reading_plan_progress_fragment"
+        android:name="com.james.telugubible.ui.readingplan.progress.ReadingPlanProgressFragment"
+        android:label="Reading Plan Progress"
+        tools:layout="@layout/fragment_reading_plan_progress">
+        <action
+            android:id="@+id/action_reading_plan_progress_fragment_to_reading_plan_fragment"
+            app:destination="@id/nav_reading_plan" />
     </fragment>
 
 </navigation>

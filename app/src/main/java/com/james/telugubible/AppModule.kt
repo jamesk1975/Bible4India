@@ -3,6 +3,7 @@ package com.james.telugubible
 import android.content.Context
 import com.james.telugubible.data.AppDatabase
 import com.james.telugubible.data.VerseDao
+import com.james.telugubible.data.local.ReadingPlanProgressDao
 import com.james.telugubible.data.local.ReadingPlanRepository
 import com.james.telugubible.data.network.BibleApiService
 import com.james.telugubible.utils.AudioPlayerManager
@@ -32,6 +33,12 @@ object AppModule {
     @Singleton
     fun provideVerseDao(appDatabase: AppDatabase): VerseDao {
         return appDatabase.verseDao()
+    }
+
+    @Provides
+    @Singleton
+    fun provideReadingPlanProgressDao(appDatabase: AppDatabase): ReadingPlanProgressDao {
+        return appDatabase.readingPlanProgressDao()
     }
 
     @Provides

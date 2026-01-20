@@ -84,7 +84,7 @@ class ChapterDisplayViewModel @Inject constructor(
     private fun setupAudioCompletionListener() {
         audioPlayerManager.playbackCompleted.observeForever {
             it.getContentIfNotHandled()?.let {
-                goToNextChapter(autoPlay = true)
+                goToNextChapter(shouldAutoPlay = true)
             }
         }
     }
@@ -159,15 +159,14 @@ class ChapterDisplayViewModel @Inject constructor(
         }
     }
 
-    fun goToNextChapter(autoPlay: Boolean = false) {
+    fun goToNextChapter(shouldAutoPlay: Boolean = false) {
         viewModelScope.launch {
-            // Get the *name* of the language to pass as a String
-            val languageToContinue = if (autoPlay) currentlyPlayingLanguage.value?.name else null
+            val languageToContinue = if (shouldAutoPlay) currentlyPlayingLanguage.value?.name else null
             val currentChapterCount = localRepository.getChapterCount(bookId)
             if (chapterNumber < currentChapterCount) {
-                _navigationEvent.postValue(Event(NextChapterNavArgs(bookId, chapterNumber + 1, autoPlay, languageToContinue)))
+                _navigationEvent.postValue(Event(NextChapterNavArgs(bookId, chapterNumber + 1, shouldAutoPlay, languageToContinue)))
             } else if (bookId < 66) {
-                _navigationEvent.postValue(Event(NextChapterNavArgs(bookId + 1, 1, autoPlay, languageToContinue)))
+                _navigationEvent.postValue(Event(NextChapterNavArgs(bookId + 1, 1, shouldAutoPlay, languageToContinue)))
             }
         }
     }
