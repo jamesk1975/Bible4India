@@ -59,6 +59,13 @@ class ChapterDisplayFragment : Fragment() {
             }
         }
 
+        if (args.fromConcordance) {
+            binding.buttonBackToTopic.isVisible = true
+            binding.buttonBackToTopic.setOnClickListener {
+                findNavController().popBackStack()
+            }
+        }
+
         toolbarTitle = activity?.findViewById(R.id.toolbar_title)
         toolbarTitle?.setOnClickListener {
             val action = ChapterDisplayFragmentDirections.actionChapterDisplayFragmentToBibleNavigationFragment(
@@ -122,7 +129,7 @@ class ChapterDisplayFragment : Fragment() {
                 // Scroll to the specified verse if the argument is present
                 val verseToScrollTo = arguments?.getInt("verseToScrollTo", -1) ?: -1
                 if (verseToScrollTo > 0) {
-                    binding.recyclerViewChapter.scrollToPosition(verseToScrollTo - 1) 
+                    binding.recyclerViewChapter.scrollToPosition(verseToScrollTo - 1)
                 }
             }
         }

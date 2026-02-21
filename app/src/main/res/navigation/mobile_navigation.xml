@@ -105,6 +105,10 @@
             android:name="fromReadingPlan"
             app:argType="boolean"
             android:defaultValue="false" />
+        <argument
+            android:name="fromConcordance"
+            app:argType="boolean"
+            android:defaultValue="false" />
         <action
             android:id="@+id/action_chapterDisplayFragment_self"
             app:destination="@id/chapterDisplayFragment" />
@@ -117,6 +121,11 @@
             android:id="@+id/action_chapterDisplayFragment_to_readingPlanFragment"
             app:destination="@id/nav_reading_plan"
             app:popUpTo="@id/nav_reading_plan"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_chapterDisplayFragment_to_concordanceTopicFragment"
+            app:destination="@id/concordanceTopicFragment"
+            app:popUpTo="@id/concordanceTopicFragment"
             app:popUpToInclusive="true" />
     </fragment>
 
@@ -181,6 +190,36 @@
         <action
             android:id="@+id/action_reading_plan_progress_fragment_to_reading_plan_fragment"
             app:destination="@id/nav_reading_plan" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/nav_concordance"
+        android:name="com.james.telugubible.ui.concordance.ConcordanceFragment"
+        android:label="Concordance"
+        tools:layout="@layout/fragment_concordance">
+        <action
+            android:id="@+id/action_concordanceFragment_to_concordanceTopicFragment"
+            app:destination="@id/concordanceTopicFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/concordanceTopicFragment"
+        android:name="com.james.telugubible.ui.concordance.ConcordanceTopicFragment"
+        android:label="Concordance Topic"
+        tools:layout="@layout/fragment_concordance_topic">
+        <argument
+            android:name="mainTopic"
+            app:argType="string" />
+        <argument
+            android:name="translatedTopic"
+            app:argType="string" />
+        <action
+            android:id="@+id/action_concordanceTopicFragment_to_chapterDisplayFragment"
+            app:destination="@id/chapterDisplayFragment" >
+            <argument
+                android:name="fromConcordance"
+                android:defaultValue="true" />
+        </action>
     </fragment>
 
 </navigation>
