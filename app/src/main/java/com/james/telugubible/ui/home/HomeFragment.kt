@@ -158,7 +158,12 @@ class HomeFragment : Fragment(), VerseCallback {
         } else {
             "John" // Fallback name for our English API verse
         }
-        binding.textViewVerseOfTheDayReference.text = "$bookName ${verse.chapter}:${verse.verseNumber}"
+        binding.textViewVerseOfTheDayReference.text = getString(
+            R.string.verse_reference_format,
+            bookName,
+            verse.chapter,
+            verse.verseNumber
+        )
 
         binding.textViewVerseOfTheDayText.text = verse.text
     }

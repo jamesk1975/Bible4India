@@ -106,7 +106,10 @@ class ApiRepository @Inject constructor(
 
     private fun parseChapterHtmlToVerses(htmlContent: String, chapter: Int): List<Verse> {
         val verses = mutableListOf<Verse>()
-        val verseRegex = Regex("<span[^>]*?class=\"v\"[^>]*?>(\\d+)<\\/span>\\s*(.*?)(?=<span[^>]*?class=\"v\"|S=)")
+        val verseRegex = Regex(
+            """<span[^>]*?class="v"[^>]*?>(\d+)</span>\s*(.*?)(?=<span[^>]*?class="v"|S=|\z)""",
+            setOf(RegexOption.DOT_MATCHES_ALL)
+        )
         verseRegex.findAll(htmlContent).forEach { matchResult ->
             val verseNumber = matchResult.groupValues[1].toIntOrNull() ?: 0
             val verseTextHtml = matchResult.groupValues[2]

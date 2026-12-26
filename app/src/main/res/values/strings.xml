@@ -44,6 +44,7 @@
     <string name="could_not_load_votd_placeholder">Could not load Verse of the Day.</string>
     <string name="error_placeholder">Error</string>
     <string name="failed_to_load_votd_placeholder">Failed to load verse. Please try again later.</string>
+    <string name="verse_reference_format" translatable="false">%1$s %2$d:%3$d</string>
     <string name="book_name_invalid">Unknown Book</string>
     <string name="book_name_loading">Loading…</string>
     <string name="play_pause_audio_description">Play or pause audio</string>

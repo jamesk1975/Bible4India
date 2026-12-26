@@ -8,7 +8,6 @@ import androidx.lifecycle.viewModelScope
 import com.james.telugubible.Language
 import com.james.telugubible.TeluguBibleApp
 import com.james.telugubible.data.ApiRepository
-import com.james.telugubible.data.AppDatabase
 import com.james.telugubible.data.BibleRepository
 import com.james.telugubible.data.Verse
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -24,13 +23,9 @@ import javax.inject.Inject
 @HiltViewModel
 class HomeViewModel @Inject constructor(
     application: Application,
-    private val apiRepository: ApiRepository
+    private val apiRepository: ApiRepository,
+    private val localRepository: BibleRepository
 ) : AndroidViewModel(application) {
-
-    private val localRepository: BibleRepository by lazy {
-        val verseDao = AppDatabase.getDatabase(getApplication()).verseDao()
-        BibleRepository(verseDao)
-    }
 
     interface VerseCallback {
         fun onVerseLoaded(verse: Verse?)

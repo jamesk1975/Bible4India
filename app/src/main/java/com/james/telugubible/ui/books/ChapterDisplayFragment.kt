@@ -54,15 +54,17 @@ class ChapterDisplayFragment : Fragment() {
         if (args.fromReadingPlan) {
             binding.buttonBackToPlan.isVisible = true
             binding.buttonBackToPlan.setOnClickListener {
-                val action = ChapterDisplayFragmentDirections.actionChapterDisplayFragmentToReadingPlanFragment()
-                findNavController().navigate(action)
+                if (!findNavController().popBackStack(R.id.nav_reading_plan, false)) {
+                    val action = ChapterDisplayFragmentDirections.actionChapterDisplayFragmentToReadingPlanFragment()
+                    findNavController().navigate(action)
+                }
             }
         }
 
         if (args.fromConcordance) {
             binding.buttonBackToTopic.isVisible = true
             binding.buttonBackToTopic.setOnClickListener {
-                findNavController().popBackStack()
+                findNavController().popBackStack(R.id.concordanceTopicFragment, false)
             }
         }
 
@@ -154,12 +156,14 @@ class ChapterDisplayFragment : Fragment() {
         }
 
         viewModel.navigationEvent.observe(viewLifecycleOwner) { event ->
-            event.getContentIfNotHandled()?.let { args ->
+            event.getContentIfNotHandled()?.let { navArgs ->
                 val action = ChapterDisplayFragmentDirections.actionChapterDisplayFragmentSelf(
-                    bookId = args.bookId,
-                    chapterNumber = args.chapterNumber,
-                    autoPlay = args.autoPlay,
-                    languageToPlay = args.languageToPlay
+                    bookId = navArgs.bookId,
+                    chapterNumber = navArgs.chapterNumber,
+                    autoPlay = navArgs.autoPlay,
+                    languageToPlay = navArgs.languageToPlay,
+                    fromReadingPlan = args.fromReadingPlan,
+                    fromConcordance = args.fromConcordance
                 )
                 findNavController().navigate(action)
             }

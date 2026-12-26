@@ -2,41 +2,48 @@ package com.james.telugubible.utils
 
 object ReadingPlanParser {
 
-    // A simple approach to map book names to book IDs. This should be made more robust.
+    // Map normalized lowercase, spaceless book names (and common plan aliases) to book IDs.
     private val bookNameToIdMap = mapOf(
-        "Genesis" to 1, "Exodus" to 2, "Leviticus" to 3, "Numbers" to 4,
-        "Deuteronomy" to 5, "Joshua" to 6, "Judges" to 7, "Ruth" to 8,
-        "1 Samuel" to 9, "2 Samuel" to 10, "1 Kings" to 11, "2 Kings" to 12,
-        "1 Chronicles" to 13, "2 Chronicles" to 14, "Ezra" to 15, "Nehemiah" to 16,
-        "Esther" to 17, "Job" to 18, "Psalms" to 19, "Proverbs" to 20,
-        "Ecclesiastes" to 21, "Song of Solomon" to 22, "Isaiah" to 23, "Jeremiah" to 24,
-        "Lamentations" to 25, "Ezekiel" to 26, "Daniel" to 27, "Hosea" to 28,
-        "Joel" to 29, "Amos" to 30, "Obadiah" to 31, "Jonah" to 32, "Micah" to 33,
-        "Nahum" to 34, "Habakkuk" to 35, "Zephaniah" to 36, "Haggai" to 37,
-        "Zechariah" to 38, "Malachi" to 39, "Matthew" to 40, "Mark" to 41,
-        "Luke" to 42, "John" to 43, "Acts" to 44, "Romans" to 45, "1 Corinthians" to 46,
-        "2 Corinthians" to 47, "Galatians" to 48, "Ephesians" to 49, "Philippians" to 50,
-        "Colossians" to 51, "1 Thessalonians" to 52, "2 Thessalonians" to 53,
-        "1 Timothy" to 54, "2 Timothy" to 55, "Titus" to 56, "Philemon" to 57,
-        "Hebrews" to 58, "James" to 59, "1 Peter" to 60, "2 Peter" to 61,
-        "1 John" to 62, "2 John" to 63, "3 John" to 64, "Jude" to 65, "Revelation" to 66
+        "genesis" to 1, "exodus" to 2, "leviticus" to 3, "numbers" to 4,
+        "deuteronomy" to 5, "joshua" to 6, "judges" to 7, "ruth" to 8,
+        "1samuel" to 9, "2samuel" to 10, "1kings" to 11, "2kings" to 12,
+        "1chronicles" to 13, "2chronicles" to 14, "ezra" to 15, "nehemiah" to 16,
+        "esther" to 17, "job" to 18, "psalms" to 19, "psalm" to 19, "proverbs" to 20,
+        "ecclesiastes" to 21, "songofsolomon" to 22, "songofsongs" to 22, "isaiah" to 23,
+        "jeremiah" to 24, "lamentations" to 25, "ezekiel" to 26, "daniel" to 27,
+        "hosea" to 28, "joel" to 29, "amos" to 30, "obadiah" to 31, "jonah" to 32,
+        "micah" to 33, "nahum" to 34, "habakkuk" to 35, "zephaniah" to 36,
+        "haggai" to 37, "zechariah" to 38, "malachi" to 39, "matthew" to 40,
+        "mark" to 41, "luke" to 42, "john" to 43, "acts" to 44, "romans" to 45,
+        "1corinthians" to 46, "2corinthians" to 47, "galatians" to 48, "ephesians" to 49,
+        "philippians" to 50, "colossians" to 51,
+        "1thessalonians" to 52, "1thes" to 52, "2thessalonians" to 53, "2thes" to 53,
+        "1timothy" to 54, "2timothy" to 55, "titus" to 56, "philemon" to 57,
+        "hebrews" to 58, "james" to 59, "1peter" to 60, "2peter" to 61,
+        "1john" to 62, "2john" to 63, "3john" to 64, "jude" to 65, "revelation" to 66
     )
 
+    private val leadingChapterRegex = Regex("""^(\d+)""")
+
     fun parseReading(reading: String): Pair<Int, Int>? {
-        val parts = reading.split(" ")
+        val trimmed = reading.trim()
+        val parts = trimmed.split(Regex("""\s+"""))
         if (parts.size < 2) return null
 
-        // Find the start of the parenthesis to correctly extract the English book name
-        val openParenIndex = reading.indexOf('(')
-        val bookName = if (openParenIndex != -1) {
-            reading.substring(0, openParenIndex).trim()
+        // Preserve support for strings with localized book names in parentheses.
+        val openParenIndex = trimmed.indexOf('(')
+        val rawBookName = if (openParenIndex != -1) {
+            trimmed.substring(0, openParenIndex).trim()
         } else {
-            // Fallback for strings without parenthesis (like the original json data)
             parts.dropLast(1).joinToString(" ")
         }
 
-        val chapter = parts.last().toIntOrNull() ?: return null
-        val bookId = bookNameToIdMap[bookName] ?: return null
+        val normalizedBookName = rawBookName.lowercase().replace(" ", "")
+        val bookId = bookNameToIdMap[normalizedBookName] ?: return null
+
+        // Support single chapters ("31"), chapter ranges ("9-10"), and verse ranges ("1:39-80").
+        val chapter = leadingChapterRegex.find(parts.last())?.groupValues?.get(1)?.toIntOrNull()
+            ?: return null
 
         return Pair(bookId, chapter)
     }
