@@ -35,6 +35,17 @@
             android:textSize="18sp"
             android:textColor="?attr/colorOnSurface"
             tools:text="In the beginning God created the heavens and the earth." />
+
+        <ImageView
+            android:id="@+id/imageViewNoteIndicator"
+            android:layout_width="18dp"
+            android:layout_height="18dp"
+            android:layout_gravity="center_vertical"
+            android:layout_marginStart="8dp"
+            android:layout_marginEnd="4dp"
+            android:src="@drawable/ic_menu_edit_material"
+            android:visibility="gone"
+            tools:visibility="visible" />
     </LinearLayout>
 
     <!-- Primary Verse Container -->

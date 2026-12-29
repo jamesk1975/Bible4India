@@ -9,10 +9,12 @@ import com.james.telugubible.R
 import com.james.telugubible.databinding.ItemVerseDualLanguageBinding
 
 class VerseAdapter(
-    private val verses: List<DisplayVerse>,
-    private val onVerseClickListener: (DisplayVerse, String) -> Unit
+    verses: List<DisplayVerse>,
+    private val onVerseClickListener: (DisplayVerse, String) -> Unit,
+    private val onNoteClickListener: ((DisplayVerse) -> Unit)? = null
 ) : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
 
+    private val verseList: MutableList<DisplayVerse> = verses.toMutableList()
     private var selectedPosition = -1
     private var selectedViewId = -1
 
@@ -21,8 +23,14 @@ class VerseAdapter(
         private const val VIEW_TYPE_FOOTER = 1
     }
 
+    fun updateData(newVerses: List<DisplayVerse>) {
+        verseList.clear()
+        verseList.addAll(newVerses)
+        notifyDataSetChanged()
+    }
+
     override fun getItemViewType(position: Int): Int {
-        return if (position < verses.size) VIEW_TYPE_VERSE else VIEW_TYPE_FOOTER
+        return if (position < verseList.size) VIEW_TYPE_VERSE else VIEW_TYPE_FOOTER
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
@@ -36,11 +44,11 @@ class VerseAdapter(
 
     override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
         if (holder is VerseViewHolder) {
-            holder.bind(verses[position])
+            holder.bind(verseList[position])
         }
     }
 
-    override fun getItemCount() = verses.size + 1
+    override fun getItemCount() = verseList.size + 1
 
     fun clearSelection() {
         val previouslySelected = selectedPosition
@@ -53,8 +61,14 @@ class VerseAdapter(
 
     inner class VerseViewHolder(private val binding: ItemVerseDualLanguageBinding) : RecyclerView.ViewHolder(binding.root) {
         init {
-            binding.textViewEnglish.setOnClickListener { handleVerseClick(it, verses[adapterPosition].englishText) }
-            binding.textViewPrimary.setOnClickListener { handleVerseClick(it, verses[adapterPosition].primaryText) }
+            binding.textViewEnglish.setOnClickListener { handleVerseClick(it, verseList[adapterPosition].englishText) }
+            binding.textViewPrimary.setOnClickListener { handleVerseClick(it, verseList[adapterPosition].primaryText) }
+            binding.imageViewNoteIndicator.setOnClickListener {
+                val pos = adapterPosition
+                if (pos >= 0 && pos < verseList.size) {
+                    onNoteClickListener?.invoke(verseList[pos])
+                }
+            }
         }
 
         private fun handleVerseClick(view: View, verseText: String) {
@@ -67,7 +81,7 @@ class VerseAdapter(
             }
             notifyItemChanged(selectedPosition)
 
-            onVerseClickListener(verses[adapterPosition], verseText)
+            onVerseClickListener(verseList[adapterPosition], verseText)
         }
 
         fun bind(verse: DisplayVerse) {
@@ -82,10 +96,17 @@ class VerseAdapter(
                 binding.primaryVerseContainer.visibility = View.GONE
             }
 
-            // Highlight the selected verse part
-            val highlightColor = Color.LTGRAY // Changed to a grey shade
-            binding.textViewEnglish.setBackgroundColor(if (selectedPosition == adapterPosition && selectedViewId == binding.textViewEnglish.id) highlightColor else Color.TRANSPARENT)
-            binding.textViewPrimary.setBackgroundColor(if (selectedPosition == adapterPosition && selectedViewId == binding.textViewPrimary.id) highlightColor else Color.TRANSPARENT)
+            binding.imageViewNoteIndicator.visibility = if (verse.hasNote) View.VISIBLE else View.GONE
+
+            val highlightBg = if (!verse.highlightColorHex.isNullOrBlank()) {
+                try { Color.parseColor(verse.highlightColorHex) } catch (_: Exception) { Color.TRANSPARENT }
+            } else {
+                Color.TRANSPARENT
+            }
+
+            val selectionColor = Color.LTGRAY
+            binding.textViewEnglish.setBackgroundColor(if (selectedPosition == adapterPosition && selectedViewId == binding.textViewEnglish.id) selectionColor else highlightBg)
+            binding.textViewPrimary.setBackgroundColor(if (selectedPosition == adapterPosition && selectedViewId == binding.textViewPrimary.id) selectionColor else highlightBg)
         }
     }
 

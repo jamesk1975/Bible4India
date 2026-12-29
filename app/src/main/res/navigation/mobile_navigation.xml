@@ -59,6 +59,43 @@
     </fragment>
 
     <fragment
+        android:id="@+id/nav_my_account"
+        android:name="com.james.telugubible.ui.account.MyAccountFragment"
+        android:label="@string/title_my_account"
+        tools:layout="@layout/fragment_my_account">
+        <action
+            android:id="@+id/action_nav_my_account_to_signInFragment"
+            app:destination="@id/signInFragment" />
+        <action
+            android:id="@+id/action_nav_my_account_to_signUpFragment"
+            app:destination="@id/signUpFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/signInFragment"
+        android:name="com.james.telugubible.ui.account.SignInFragment"
+        android:label="@string/title_sign_in"
+        tools:layout="@layout/fragment_sign_in">
+        <action
+            android:id="@+id/action_signInFragment_to_signUpFragment"
+            app:destination="@id/signUpFragment"
+            app:popUpTo="@id/signInFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/signUpFragment"
+        android:name="com.james.telugubible.ui.account.SignUpFragment"
+        android:label="@string/title_sign_up"
+        tools:layout="@layout/fragment_sign_up">
+        <action
+            android:id="@+id/action_signUpFragment_to_signInFragment"
+            app:destination="@id/signInFragment"
+            app:popUpTo="@id/signUpFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
         android:id="@+id/searchFragment"
         android:name="com.james.telugubible.ui.search.SearchFragment"
         android:label="Search"
@@ -96,7 +133,8 @@
         <argument
             android:name="languageToPlay"
             app:argType="string"
-            app:nullable="true" />
+            app:nullable="true"
+            android:defaultValue="@null" />
         <argument
             android:name="verseToScrollTo"
             app:argType="integer"
@@ -221,5 +259,23 @@
                 android:defaultValue="true" />
         </action>
     </fragment>
+
+    <fragment
+        android:id="@+id/nav_highlights"
+        android:name="com.james.telugubible.ui.account.HighlightsFragment"
+        android:label="@string/title_highlights"
+        tools:layout="@layout/fragment_user_saved_list" />
+
+    <fragment
+        android:id="@+id/nav_notes"
+        android:name="com.james.telugubible.ui.account.NotesFragment"
+        android:label="@string/title_notes"
+        tools:layout="@layout/fragment_user_saved_list" />
+
+    <fragment
+        android:id="@+id/nav_bookmarks"
+        android:name="com.james.telugubible.ui.account.BookmarksFragment"
+        android:label="@string/title_bookmarks"
+        tools:layout="@layout/fragment_user_saved_list" />
 
 </navigation>

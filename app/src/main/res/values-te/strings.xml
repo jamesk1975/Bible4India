@@ -11,6 +11,33 @@
 
     <!-- Menu Items -->
     <string name="menu_home">హోమ్</string>
+    <string name="menu_my_account">నా ఖాతా</string>
+    <string name="menu_highlights">ముఖ్యాంశాలు (హైలైట్లు)</string>
+    <string name="menu_notes">నోట్స్</string>
+    <string name="menu_bookmarks">బుక్‌మార్క్‌లు</string>
+    <string name="title_my_account">నా ఖాతా</string>
+    <string name="title_highlights">హైలైట్లు</string>
+    <string name="title_notes">నోట్స్</string>
+    <string name="title_bookmarks">బుక్‌మార్క్‌లు</string>
+    <string name="title_sign_in">సైన్ ఇన్</string>
+    <string name="title_sign_up">సైన్ అప్</string>
+    <string name="action_sign_in">సైన్ ఇన్</string>
+    <string name="action_sign_up">సైన్ అప్</string>
+    <string name="action_logout">లాగ్అవుట్</string>
+    <string name="label_email">ఈమెయిల్ చిరునామా</string>
+    <string name="label_password">పాస్‌వర్డ్</string>
+    <string name="label_name">పూర్తి పేరు</string>
+    <string name="label_confirm_password">పాస్‌వర్డ్ నిర్ధారించండి</string>
+    <string name="label_highlights">ముఖ్యాంశాలు (హైలైట్లు)</string>
+    <string name="label_notes">నోట్స్</string>
+    <string name="label_bookmarks">బుక్‌మార్క్‌లు</string>
+    <string name="dont_have_account">ఖాతా లేదా? సైన్ అప్ చేయండి</string>
+    <string name="already_have_account">ఇప్పటికే ఖాతా ఉందా? సైన్ ఇన్ చేయండి</string>
+    <string name="welcome_account">తెలుగు బైబిల్‌కు స్వాగతం</string>
+    <string name="account_subtitle">మీ సేవ్‌ చేసిన హైలైట్లు, నోట్స్ మరియు బుక్‌మార్క్‌లను చూడటానికి సైన్ ఇన్ చేయండి లేదా ఖాతాను సృష్టించండి.</string>
+    <string name="no_highlights">ఇంకా ఏ హైలైట్‌లు సేవ్‌ చేయబడలేదు.</string>
+    <string name="no_notes">ఇంకా ఏ నోట్‌లు సేవ్‌ చేయబడలేదు.</string>
+    <string name="no_bookmarks">ఇంకా ఏ బుక్‌మార్క్‌లు సేవ్‌ చేయబడలేదు.</string>
     <string name="menu_bible">బైబిల్</string>
     <string name="menu_plan">పఠన ప్రణాళిక</string>
     <string name="menu_concordance">అనుక్రమణిక</string>

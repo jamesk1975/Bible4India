@@ -11,6 +11,7 @@ import com.james.telugubible.TeluguBibleApp
 import com.james.telugubible.data.ApiRepository
 import com.james.telugubible.data.BibleRepository
 import com.james.telugubible.data.Verse
+import com.james.telugubible.data.account.AccountRepository
 import com.james.telugubible.utils.AudioPlayerManager
 import com.james.telugubible.utils.BookAbbreviationUtil
 import com.james.telugubible.utils.Event
@@ -23,7 +24,9 @@ import javax.inject.Inject
 data class DisplayVerse(
     val verseNumber: Int,
     val englishText: String,
-    val primaryText: String
+    val primaryText: String,
+    val highlightColorHex: String? = null,
+    val hasNote: Boolean = false
 )
 
 // A data class to hold the arguments for navigating to the next chapter
@@ -40,6 +43,7 @@ class ChapterDisplayViewModel @Inject constructor(
     private val application: Application,
     private val localRepository: BibleRepository,
     private val apiRepository: ApiRepository,
+    private val accountRepository: AccountRepository,
     private val savedStateHandle: SavedStateHandle
 ) : ViewModel() {
 
@@ -97,7 +101,7 @@ class ChapterDisplayViewModel @Inject constructor(
         }
     }
 
-    private fun loadChapterVerses() {
+    fun loadChapterVerses() {
         _isLoading.value = true
         _error.value = null
         viewModelScope.launch {
@@ -126,7 +130,16 @@ class ChapterDisplayViewModel @Inject constructor(
                     englishVerses = englishDeferred.await()
                 }
 
-                val displayList = mergeVerseLists(englishVerses, primaryVerses, selectedLanguage)
+                val userHighlights = accountRepository.getHighlights()
+                    .filter { it.bookId == bookId && it.chapterNumber == chapterNumber }
+                    .associate { it.verseNumber to it.colorHex }
+
+                val userNotes = accountRepository.getNotes()
+                    .filter { it.bookId == bookId && it.chapterNumber == chapterNumber }
+                    .map { it.verseNumber }
+                    .toSet()
+
+                val displayList = mergeVerseLists(englishVerses, primaryVerses, selectedLanguage, userHighlights, userNotes)
                 _displayVerses.postValue(displayList)
 
                 if (displayList.isNullOrEmpty()) {
@@ -189,10 +202,12 @@ class ChapterDisplayViewModel @Inject constructor(
     private fun mergeVerseLists(
         english: List<Verse>?,
         primary: List<Verse>?,
-        selectedLanguage: Language
+        selectedLanguage: Language,
+        highlightsMap: Map<Int, String>,
+        notesSet: Set<Int>
     ): List<DisplayVerse> {
         if (selectedLanguage == Language.ENGLISH) {
-            return english?.map { DisplayVerse(it.verseNumber, it.text, "") } ?: emptyList()
+            return english?.map { DisplayVerse(it.verseNumber, it.text, "", highlightsMap[it.verseNumber], notesSet.contains(it.verseNumber)) } ?: emptyList()
         }
 
         val primaryMap = primary?.associateBy { it.verseNumber } ?: emptyMap()
@@ -204,7 +219,9 @@ class ChapterDisplayViewModel @Inject constructor(
             DisplayVerse(
                 verseNumber = verseNum,
                 englishText = englishMap[verseNum]?.text ?: "",
-                primaryText = primaryMap[verseNum]?.text ?: ""
+                primaryText = primaryMap[verseNum]?.text ?: "",
+                highlightColorHex = highlightsMap[verseNum],
+                hasNote = notesSet.contains(verseNum)
             )
         }
     }

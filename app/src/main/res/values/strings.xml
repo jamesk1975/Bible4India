@@ -11,6 +11,33 @@
 
     <!-- Menu Items -->
     <string name="menu_home">Home</string>
+    <string name="menu_my_account">My Account</string>
+    <string name="menu_highlights">Highlights</string>
+    <string name="menu_notes">Notes</string>
+    <string name="menu_bookmarks">Bookmarks</string>
+    <string name="title_my_account">My Account</string>
+    <string name="title_highlights">Highlights</string>
+    <string name="title_notes">Notes</string>
+    <string name="title_bookmarks">Bookmarks</string>
+    <string name="title_sign_in">Sign In</string>
+    <string name="title_sign_up">Sign Up</string>
+    <string name="action_sign_in">Sign In</string>
+    <string name="action_sign_up">Sign Up</string>
+    <string name="action_logout">Logout</string>
+    <string name="label_email">Email Address</string>
+    <string name="label_password">Password</string>
+    <string name="label_name">Full Name</string>
+    <string name="label_confirm_password">Confirm Password</string>
+    <string name="label_highlights">Highlights</string>
+    <string name="label_notes">Notes</string>
+    <string name="label_bookmarks">Bookmarks</string>
+    <string name="dont_have_account">Don\'t have an account? Sign Up</string>
+    <string name="already_have_account">Already have an account? Sign In</string>
+    <string name="welcome_account">Welcome to Telugu Bible</string>
+    <string name="account_subtitle">Sign in or create an account to view your saved highlights, notes, and bookmarks across sessions.</string>
+    <string name="no_highlights">No highlights saved yet.</string>
+    <string name="no_notes">No notes saved yet.</string>
+    <string name="no_bookmarks">No bookmarks saved yet.</string>
     <string name="menu_bible">Bible</string>
     <string name="menu_devotion">Devotion</string>
     <string name="menu_plan">Reading Plan</string>

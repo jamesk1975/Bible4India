@@ -19,6 +19,7 @@ import com.james.telugubible.Language
 import com.james.telugubible.R
 import com.james.telugubible.TeluguBibleApp
 import com.james.telugubible.databinding.FragmentChapterDisplayBinding
+import com.james.telugubible.ui.verseoptions.NoteEditorBottomSheetFragment
 import com.james.telugubible.ui.verseoptions.VerseOptionsBottomSheetFragment
 import com.james.telugubible.utils.AudioPlayerManager
 import dagger.hilt.android.AndroidEntryPoint
@@ -117,21 +118,40 @@ class ChapterDisplayFragment : Fragment() {
         bottomSheet.show(childFragmentManager, VerseOptionsBottomSheetFragment.TAG)
     }
 
+    private fun handleVerseNoteClick(verse: DisplayVerse) {
+        val verseReference = "${viewModel.bookName.value} ${viewModel.chapterNumber}:${verse.verseNumber}"
+        val noteSheet = NoteEditorBottomSheetFragment.newInstance(
+            bookId = viewModel.bookId,
+            chapterNumber = viewModel.chapterNumber,
+            verseNumber = verse.verseNumber,
+            verseText = verse.englishText.ifBlank { verse.primaryText },
+            verseReference = verseReference
+        )
+        noteSheet.show(childFragmentManager, NoteEditorBottomSheetFragment.TAG)
+    }
+
     private fun setupAudioButtons() {
         binding.buttonPlayEnglishAudio.setOnClickListener { viewModel.playAudioForLanguage(Language.ENGLISH) }
         binding.buttonPlayPrimaryAudio.setOnClickListener { viewModel.playAudioForLanguage(TeluguBibleApp.selectedLanguage) }
     }
 
+    private var hasScrolledToInitial = false
+
     private fun observeViewModel() {
         viewModel.displayVerses.observe(viewLifecycleOwner) { verses ->
             if (verses != null) {
-                verseAdapter = VerseAdapter(verses, this::handleVerseClick)
-                binding.recyclerViewChapter.adapter = verseAdapter
+                if (verseAdapter == null) {
+                    verseAdapter = VerseAdapter(verses, this::handleVerseClick, this::handleVerseNoteClick)
+                    binding.recyclerViewChapter.adapter = verseAdapter
+                } else {
+                    verseAdapter?.updateData(verses)
+                }
 
                 // Scroll to the specified verse if the argument is present
                 val verseToScrollTo = arguments?.getInt("verseToScrollTo", -1) ?: -1
-                if (verseToScrollTo > 0) {
+                if (verseToScrollTo > 0 && !hasScrolledToInitial) {
                     binding.recyclerViewChapter.scrollToPosition(verseToScrollTo - 1)
+                    hasScrolledToInitial = true
                 }
             }
         }
